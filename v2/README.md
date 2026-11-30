@@ -24,19 +24,23 @@ gate fails, everything after it moves. Owners: **TL** lead, **SS** Sahel,
 
 ```mermaid
 flowchart LR
-  P["1 Prepare<br/>SS: gold set<br/>TL: freeze protocol"]
-  S["2 Search<br/>TL: pilot, final run"]
-  T["3 Screen<br/>SHK: all records<br/>TL: blind sample"]
+  P["1 Prepare ✓<br/>SS: gold set<br/>TL: protocol"]
+  S["2 Search ✓ 30 Nov<br/>TL: final run<br/>1757 records"]
+  T["3 Screen, blind<br/>SHK: all records<br/>TL + SS: random halves"]
   F["4 Full text<br/>SHK + SS"]
   C["5 Code<br/>SHK + SS"]
   W["6 Write + submit<br/>TL: draft<br/>SS: approve"]
-  G1{"recall<br/>≥ 0.90"}
-  G2{"set final<br/>by 11 Dec?"}
+  G1{"recall ≥ 0.90<br/>✓ 12/13"}
+  G2{"included<br/>set final"}
   G3{"α ≥ 0.667"}
   X["TL in parallel: codebook freeze,<br/>Intro / Methods draft, authorship"]
   P --> S --> G1 --> T --> F --> G2 --> C --> G3 --> W
   X -.-> C
   X -.-> W
+  classDef done fill:#EEF1F4,stroke:#9AA5B1,color:#4A5568
+  classDef now stroke:#1F7A6E,stroke-width:3px
+  class P,S,G1 done
+  class T now
 ```
 
 | Step | What | Who | Hours (≈20 sources) | Needs | Target |
@@ -44,9 +48,8 @@ flowchart LR
 | 1 | Gold set (Task G) | SS | 5 | — | 28 Nov |
 | 1 | Decide open protocol points; freeze and register protocol | TL | 2 | — | 28 Nov |
 | 2 | Pilot variants, recall per stream; final run, pipeline, snowballing (Tasks S, P) | TL | 4 | 1 | 2 Dec |
-| — | **Gate 1:** pooled recall ≥ 0.90 over both streams (≤ 1 miss of 14), reported per stream, else add synonym/database and rerun step 2 | TL | — | 2 | 2 Dec |
-| 3 | First title/abstract screening of all records (Task T1) | SHK | 4–6 | Gate 1 | 6 Dec |
-| 3 | Blind second screening of the sample (Task T2) | TL | 3–4 | T1 | 6 Dec |
+| — | **Gate 1:** pooled recall ≥ 0.90 over both streams (≤ 1 miss of 13), reported per stream, else add synonym/database and rerun step 2 | TL | — | 2 | 2 Dec |
+| 3 | Title/abstract screening, blind (Task T1): S1 all records; S2a/S2b on random halves, max ≈2 h/day | SHK; TL, SS | ≈12; ≈6 each | Gate 1 | mid-Dec |
 | 4 | Full-text eligibility + quality, independently (Task F) | SHK, SS | 4 each | 3 | 11 Dec |
 | — | **Gate 2:** included set final by 11 Dec, else submit in January | TL | — | 4 | 11 Dec |
 | 5 | Codebook frozen; term counts, coding forms | TL | 2 | Gate 2 | 12 Dec |
@@ -58,7 +61,7 @@ flowchart LR
 | 6 | Approve final manuscript | SS | 1 | 6 | 30 Dec |
 | 6 | Submit to JCC | TL | — | all | 31 Dec |
 
-Expected totals: **SHK ≈ 20–22 h** (plus 1 h setup), **SS ≈ 21 h**. Hours
+Expected totals: **SHK ≈ 27 h** (plus 1 h setup; screening of all 1757 records ≈ 12 h), **SS ≈ 27 h** (incl. ≈ 6 h second screening). Hours
 for screening and coding scale with the record and source counts: about
 20–30 s per title/abstract and 8–10 min per coded cell. If more than 25
 sources are included, the double-coded share drops from 30 % to 25 %
@@ -68,8 +71,8 @@ sources are included, the double-coded share drops from 30 % to 25 %
 
 | Role | Who | Tasks in this README |
 |---|---|---|
-| **Lead (TL)** | Prof. Dr. Tianxiang Lu | First and corresponding author. Owns the protocol and codebook; decides open questions; approves the gold set; runs the searches and the pipeline (Tasks S, P); screens the blind sample as **S2** (Task T2); issues coding forms and term counts; **adjudicates** screening, full-text and coding disagreements (does not code) |
-| **Co-author (SS)** | Sahel Sabazadeh | Task G (gold set), Task F as reviewer **R2**, Task C as coder **C2**, approval of the final manuscript |
+| **Lead (TL)** | Prof. Dr. Tianxiang Lu | First and corresponding author. Owns the protocol and codebook; decides open questions; approves the gold set; runs the searches and the pipeline (Tasks S, P); screens as **S2a** on random half `split-1` (Task T1); issues coding forms and term counts; **adjudicates** screening, full-text and coding disagreements (does not code) |
+| **Co-author (SS)** | Sahel Sabazadeh | Task G (gold set), Task T1 as screener **S2b** on random half `split-2`, Task F as reviewer **R2**, Task C as coder **C2**, approval of the final manuscript |
 | **SHK-A** | Student assistant A | Task T1 as screener **S1**, Task F as reviewer **R1**, Task C as coder **C1** |
 
 **Coders and adjudication.** SHK-A (C1) and SS (C2) code independently and
@@ -132,7 +135,7 @@ Hours and target dates: see the plan and timetable in section 0.
 
 ## 3. Setup (once)
 
-You need Python 3.10 or newer (required by ASReview LAB 3), Git, and a GitHub account. Send your GitHub user
+You need Python 3.10 or newer, Git, a Rayyan account (free) for screening, and a GitHub account. Send your GitHub user
 name to TL to get access to the repository `Prof-it/slr-cloud`. Coders who
 only do Task C do not need the repository (see Task C).
 
@@ -156,7 +159,7 @@ repository folder.
 
 **Naming rules used throughout:**
 - **Run ID:** `<date>_EBSCO_<variant>`, with the date as YYYY-MM-DD and the variant from protocol §3 (`V1`, `V1b`, `V2`, `V3`). Example: `2026-11-16_EBSCO_V2`.
-- **Screener and coder IDs:** `S1` (SHK-A), `S2` (TL), `R1`/`R2` (SHK-A/SS), `C1` (SHK-A), `C2` (SS).
+- **Screener and coder IDs:** `S1` (SHK-A), `S2a` (TL), `S2b` (SS), `R1`/`R2` (SHK-A/SS), `C1` (SHK-A), `C2` (SS).
 
 ---
 
@@ -199,13 +202,13 @@ reported per stream.
    - If the interface rejects the syntax (for example the proximity operator
      `N10`), do not rewrite the string yourself. Send TL a screenshot of the
      error message.
-3. Set the filters from protocol §1:
-   - peer-reviewed;
-   - English;
-   - publication date as stated in `v2/pipeline/filter_rules.json`
-     (`F-YEAR`, `min` to `max`);
-   - document types: academic journals and conference papers.
-4. Note the number of results shown.
+3. Set **only** the publication-date filter (2020-01-01 to today). Do **not**
+   set the peer-reviewed, language or source-type limiters: they remove
+   conference papers without trace (protocol §1). The pipeline applies the
+   language and document-type rules after export.
+4. Note **two** numbers: the total at the top of the result list, and the
+   unique count shown at the very end ("End of results: N unique records
+   found"; scroll to the end to see it).
 5. Export **all** results as **CSV**. If EBSCO limits the export size, export
    in consecutive batches until all results are exported, and keep every file.
 6. Save the export(s) as `v2/search/exports/<run ID>.csv`. For batches, name
@@ -216,7 +219,8 @@ reported per stream.
    - `variant`;
    - `exact_string`: copy it from the search history in EBSCO, not from this README;
    - `filters`;
-   - `hits`: the number from step 4.
+   - `hits_total` and `hits_unique`: the two numbers from step 4;
+   - `exported`: the number of records in your export file(s) (should equal `hits_unique`).
 
    Leave the other columns empty; they are filled in by Task P.
 
@@ -260,89 +264,83 @@ Then:
 TL decides which variant becomes the final search (protocol §4). **Do not
 start Task T1 before TL has confirmed the final run in writing.**
 
-## Task T1 — First screening of titles and abstracts (SHK-A, screener S1)
+## Task T1 — Title/abstract screening (S1 = SHK-A on all records; S2 = TL and SS on random halves)
 
-**Input:** `v2/runs/<final run ID>/05_screening.csv`
+**Design (TL, 2026-11-30).** Every record gets at least two independent, blind
+decisions. S1 screens all records. The second decision is split between
+**S2a (TL)** and **S2b (SS)** on two random halves of the records. Whoever
+finishes their half continues with the other half; if time runs out, the
+original halves are the commitment. A record that
+**any** screener includes goes to full text (Task F); title/abstract
+disagreements need no adjudication.
 
-**Tool: ASReview LAB** (version 3.x). Install it once in your `.venv` with
-`pip install asreview`, check with `asreview --version`, then start it with
-`asreview lab`; it opens in your browser. Everything runs locally on your
-computer; no data is uploaded.
+**Input:** `v2/runs/2026-11-30_EBSCO_FINAL/05_screening.ris` (1757 records,
+search date 30 Nov 2026). Each record carries the keyword `split-1` (879
+records) or `split-2` (878 records), assigned at random
+(`slr_pipeline.py export --split-seed 20261130`).
 
-1. Create a new project in the screening (oracle) mode and import
-   `05_screening.csv` as the dataset.
-2. If ASReview asks for prior knowledge, use the random option. Label records
-   until it has at least one relevant and one irrelevant record.
-3. Screen with the eligibility criteria below. Decide on title and abstract
-   only.
+**Pace.** At most about **2 hours per day**. Do not rush: accuracy matters more
+than speed. At 20–30 s per record, S1 needs about 12 h (6 working days),
+S2a and S2b about 6 h each for their half.
 
-   **Include (relevant)** if *all* hold:
-   - peer-reviewed research (journal article or conference paper);
-   - it concerns the security **governance** of cloud environments, that is,
-     at least one of: governance structure, policy definition/enforcement,
-     shared responsibility, risk posture/security monitoring, identity
-     federation (codebook §3);
-   - it addresses **two or more cloud providers** (multi-cloud, cross-cloud,
-     cloud federation). **Also include** (protocol §2a, Option 2) studies that compare cloud security frameworks or
-     standards (e.g. ISO/IEC 27001, NIST CSF, CSA CCM), even without a
-     multi-cloud focus.
+### Setup (TL, once)
+1. Create the Rayyan review "slr-cloud v2 screening", upload `05_screening.ris`,
+   and invite SHK-A and SS as collaborators.
+2. Turn **blind mode on**. It stays on until all three have finished.
+3. Add the exclusion reasons `not-multicloud`, `no-governance`,
+   `technical-only`, `not-research`, `not-peer-reviewed`, `other`, and the
+   labels `ST1` and `ST2`.
+4. Rayyan may flag possible duplicates: **do not resolve them**. Deduplication
+   is done and logged by the pipeline.
 
-   **Exclude** if any of these applies:
-   - a purely technical contribution (cryptographic scheme, scheduling,
-     performance, cost optimisation) without any governance element;
-   - single-cloud only;
-   - not research (editorial, tutorial, product description).
+### Calibration (kick-off meeting, about 30 min)
+All three screen the same 15–20 records from `v2/screening/trial/trial_40.ris`
+(v1 records, not part of the main set) and discuss every disagreement against
+the criteria below. No separate trial review.
 
-   **If in doubt, include.** Unclear cases are resolved at full-text stage.
-4. Before you start, open **Dashboard → Set threshold** and set it to **100**.
-   **Stop** when *both* of these hold, then click **In review → Mark as
-   finished**, and write down the numbers on the dashboard at that moment:
-   - you have screened at least 50% of all records;
-   - your last 100 consecutive decisions were all *irrelevant*.
-5. Export: open the project, go to **Collection → Export**, select **all
-   records** and choose **CSV**. The export keeps the `record_id` column and
-   adds `asreview_label` (1 = relevant, 0 = irrelevant, empty = not screened).
-   Check that both columns are present. Save it as
-   `v2/screening/<final run ID>_S1.csv`.
-6. Create `v2/screening/<final run ID>_S1_notes.md` containing:
-   - start and end date;
-   - ASReview version (`asreview --version`);
-   - number screened, number relevant, and the length of the final run of
-     irrelevant decisions;
-   - any records you were unsure about (record_id + one sentence).
-7. Commit both files on your branch and open a pull request
-   "Screening S1 <final run ID>".
+### Screening (each screener)
+1. **Which records.** Keep Rayyan's default view (*Undecided*, your own
+   undecided records) and no sort.
+   - S1 (SHK-A): all records.
+   - S2a (TL): filter by keyword `split-1`. When none are left, switch to `split-2`.
+   - S2b (SS): filter by keyword `split-2`. When none are left, switch to `split-1`.
+   - If time runs out, stop once your own half is complete.
+2. Decide on title and abstract only, with the criteria below.
+   - **Include** if *all* hold:
+     - peer-reviewed research (journal article or conference paper);
+     - it concerns the security **governance** of cloud environments, that is,
+       at least one of: governance structure, policy definition/enforcement,
+       shared responsibility, risk posture/security monitoring, identity
+       federation (codebook §3);
+     - it addresses **two or more cloud providers** (multi-cloud, cross-cloud,
+       cloud federation) **or** it compares cloud security frameworks or
+       standards (e.g. ISO/IEC 27001, NIST CSF, CSA CCM), even without a
+       multi-cloud focus (protocol §2a, Option 2).
+     For an inclusion, add the label `ST1` (multi-cloud) or `ST2` (framework
+     comparison), or both.
+   - **Exclude** if any applies, and pick the reason: purely technical
+     contribution without a governance element (`technical-only`); single
+     cloud only (`not-multicloud`); no governance aspect (`no-governance`);
+     editorial, tutorial, product description, news (`not-research`);
+     preprint or no peer review (`not-peer-reviewed`); else `other` with a
+     short note.
+   - **If in doubt, include** ("maybe" counts as include). Unclear cases are
+     resolved at full text.
+3. **Progress, not decisions.** Report only how many records of your half
+   are left, and when you have finished your half and moved to the other one.
+   Nobody reports or discusses decisions before all three have finished.
+4. Keep a short note `v2/screening/2026-11-30_EBSCO_FINAL_<ID>_notes.md`
+   (ID = S1, S2a or S2b): start and end date, which halves you completed,
+   records you were unsure about (record_id + one sentence).
 
-## Task T2 — Second screening of a sample (TL, screener S2)
-
-The sample is drawn from S1's results with a fixed seed. TL runs the command
-but opens only the sample file, never S1's file or the answer key, before his
-own decisions are saved:
-
-```bash
-# run by TL only
-python v2/pipeline/slr_pipeline.py sample --run v2/runs/<final run ID> \
-  --screener1 v2/screening/<final run ID>_S1.csv \
-  --out v2/screening/<final run ID>_S2_sample.csv
-```
-
-You receive `<final run ID>_S2_sample.csv`. Its records come in random order.
-It contains all of S1's inclusions plus a random 10% of S1's exclusions and of
-the records S1 did not screen. You are not told which is which.
-
-1. Open the file in a spreadsheet program. For each row:
-   - enter `include` or `exclude` in the `decision` column, using the
-     criteria in Task T1, step 3;
-   - for `exclude`, enter in `reason` one of: `not-multicloud`,
-     `no-governance`, `technical-only`, `not-research`, `other: <short text>`.
-2. Do not add, remove or reorder rows. Save as CSV (UTF-8), named
-   `v2/screening/<final run ID>_S2.csv`.
-3. Commit it on your branch and open a pull request
-   "Screening S2 <final run ID>".
-
-TL then compares S1 and S2. A record that either screener included goes
-to full text (Task F), so title/abstract disagreements need no adjudication;
-the agreement is reported.
+### After screening (TL)
+1. When all three have finished, turn blind mode off and export all records
+   with every reviewer's decision, reason and labels as CSV to
+   `v2/screening/2026-11-30_EBSCO_FINAL_rayyan.csv`.
+2. Report agreement per pair (S1–S2a, S1–S2b; Cohen's κ and percent
+   agreement) on the records both screened, and how many records were
+   screened by three people.
+3. Every record included by any screener goes to Task F.
 
 ---
 
@@ -407,7 +405,7 @@ TL adjudicates. SS judges the v1 studies from the full text and the criteria,
 not from her v1 decisions.
 
 For each record, enter in `v2/screening/<final run ID>_FT_<your ID>.csv`:
-`record_id`, `decision` (include / exclude), `reason` (codes as in Task T2),
+`record_id`, `decision` (include / exclude), `reason` (codes as in Task T1),
 and the five quality scores Q1–Q5 (0–2 each, rubric in the paper's Table 4,
 threshold 6/10). Decide on the full text; do not discuss with the other
 reviewer until TL has both files. TL logs every disagreement and its

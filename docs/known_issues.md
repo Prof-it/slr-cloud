@@ -9,7 +9,13 @@ be resolved in the journal extension, not by editing v1 records.
 1. **Raw EBSCO export not archived.** The search log reports 996 EBSCO hits;
    the archived export (`exports/search_results_by_database_2026-04.xlsx`,
    sheet `EBSCO`) holds 777 records, i.e. the state after EBSCO-internal
-   deduplication. `exports/ebsco_export_partial_18records.bib` is a partial
+   deduplication. *Clarified 2026-11-30:* EBSCO shows the total before its
+   cross-collection deduplication at the top of the list and the unique count
+   only at the end; 996 is the former, 777 the latter, so the export is complete
+   for what EBSCO delivers. Separately, the v1 EBSCO search used the
+   peer-reviewed limiter, which removes most conference papers (v2 CHK runs,
+   `v2/protocol/search_iterations.csv`): 736 of the 777 records are journal
+   articles. `exports/ebsco_export_partial_18records.bib` is a partial
    BibTeX export only.
 2. **Date filter.** 73 of the 777 archived EBSCO records carry 2026 publication
    dates, although the search was restricted to 2020-2025. None of the 16
@@ -74,3 +80,12 @@ be resolved in the journal extension, not by editing v1 records.
     `.gitignore`. They were removed from the index and from the entire git
     history (`git filter-repo`, 2026-11-26) before the repository was made
     public; retrieve them via the DOIs in `06_included_studies/included_studies.csv`.
+
+## 15. Dedup keeps the arXiv record over the published version (fixed, 2026-11-30)
+`cmd_dedup` keeps the "best-described" record of a duplicate group. In the pilot union
+(ST1-V1c + ST2-c), 4 groups kept an arXiv record although an IEEE Xplore, Springer or
+OpenAIRE record was merged into it. `F-PREPRINT` keeps these groups for screening, but the
+screening file then shows arXiv metadata (venue, type). Fix: prefer publisher records in
+`_quality` before the final run is exported.
+Fixed: `_quality` now ranks records from repository sources (`edsarx`, `edsbas`, `edsoai`)
+last. Final run `2026-11-30_EBSCO_FINAL`: no arXiv record survives; 1757 records to screen.

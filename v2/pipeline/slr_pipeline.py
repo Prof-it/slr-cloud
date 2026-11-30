@@ -170,8 +170,12 @@ def cmd_ingest(a):
     log(a.run, "ingest", db=a.db, files=per_file, records_in=len(allrecs), records_total=len(prev) + len(allrecs),
         missing_title=missing_title)
 
+REPOSITORY_DBS = ("edsarx", "edsbas", "edsoai")   # preprint servers and repository harvesters (EBSCO short names)
+
 def _quality(r):
-    return (bool(r.get("doi")), len(r.get("abstract", "")), bool(r.get("year")))
+    # publisher records first (known issue #15), then DOI, abstract length, year
+    from_repository = (r.get("an", "") or "").split(".")[0] in REPOSITORY_DBS
+    return (not from_repository, bool(r.get("doi")), len(r.get("abstract", "")), bool(r.get("year")))
 
 def cmd_dedup(a):
     recs = read_csv(os.path.join(a.run, "01_records_ingested.csv"))
@@ -400,7 +404,16 @@ def cmd_openalex_search(a):
 # ------------------------------------------------------------- export, PRISMA
 def cmd_export(a):
     recs = read_csv(os.path.join(a.run, "03_records_eligible_for_screening.csv"))
-    cols = ["record_id", "title", "abstract", "authors", "year", "venue", "doc_type", "doi", "url", "sources", "merged_ids"]
+    if a.split_seed is not None:
+        # random half split for the second screening (README Task T1): RIS keyword split-1 / split-2,
+        # filterable in Rayyan; the record order in the file is unchanged
+        import random
+        idx = list(range(len(recs)))
+        random.Random(a.split_seed).shuffle(idx)
+        first = set(idx[: (len(recs) + 1) // 2])
+        for i, r in enumerate(recs):
+            r["split"] = "split-1" if i in first else "split-2"
+    cols = ["record_id", "split", "title", "abstract", "authors", "year", "venue", "doc_type", "doi", "url", "sources", "merged_ids"]
     write_csv(os.path.join(a.run, "05_screening.csv"), recs, cols)
     with open(os.path.join(a.run, "05_screening.ris"), "w", encoding="utf-8") as f:
         for r in recs:
@@ -409,11 +422,13 @@ def cmd_export(a):
                     f"TI  - {r.get('title','')}\n")
             for au in [x.strip() for x in re.split(r";", r.get("authors", "")) if x.strip()]:
                 f.write(f"AU  - {au}\n")
+            if r.get("split"):
+                f.write(f"KW  - {r['split']}\n")
             for tag, k in (("PY", "year"), ("JO", "venue"), ("DO", "doi"), ("UR", "url"), ("AB", "abstract")):
                 if r.get(k):
                     f.write(f"{tag}  - {r[k]}\n")
             f.write("ER  - \n\n")
-    log(a.run, "export", records_out=len(recs), files=["05_screening.csv", "05_screening.ris"])
+    log(a.run, "export", records_out=len(recs), split_seed=a.split_seed, files=["05_screening.csv", "05_screening.ris"])
 
 def cmd_prisma(a):
     entries = [json.loads(l) for l in open(os.path.join(a.run, "run_log.jsonl"), encoding="utf-8")]
@@ -554,7 +569,9 @@ def main():
     s.add_argument("--filter", default="from_publication_date:2020-01-01"); s.add_argument("--max", type=int, default=5000)
     s.set_defaults(f=cmd_openalex_search)
     s = sub.add_parser("export", help="screening CSV (ASReview/Rayyan) and RIS")
-    s.add_argument("--run", required=True); s.set_defaults(f=cmd_export)
+    s.add_argument("--run", required=True)
+    s.add_argument("--split-seed", type=int, default=None, help="random half split for second screening (RIS KW split-1/split-2)")
+    s.set_defaults(f=cmd_export)
     s = sub.add_parser("prisma", help="print PRISMA counts from the run log")
     s.add_argument("--run", required=True); s.set_defaults(f=cmd_prisma)
     s = sub.add_parser("sample", help="blind second-screener sample from screener-1 decisions")

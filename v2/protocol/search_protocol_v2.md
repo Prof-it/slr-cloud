@@ -18,7 +18,9 @@ neither adds a second full screening pile.
 | Complementary | One round of backward and forward snowballing from the included set (OpenAlex API); OpenAlex search as a recall cross-check only |
 | Fields | Title, abstract, author keywords, subject terms |
 | Date window | 2020-01-01 to the search date (decision: TL). Enforced by the pipeline (rule `F-YEAR`), not by the database filter alone (v1 export contained 73 records outside the window). |
-| Types | Peer-reviewed journal articles and conference papers (`F-TYPE`), English (`F-LANG`) |
+| Types | Journal articles and conference papers in English. Enforced by the pipeline (`F-TYPE`, `F-PREPRINT`, `F-LANG`) and by the screening criteria (peer review), **not** by EBSCO limiters (see below). |
+| Database limiters | **Publication date only.** Decision TL, 2026-11-30, before the first pilot search, based on the indexing check (`search_iterations.csv`, runs CHK, CHK-F1, CHK-F2): with EBSCO's peer-reviewed, language and source-type limiters, gold-set recall fell from 13/14 to 5/14; dropping the peer-reviewed limiter restored only 9/14, because the language/source-type limiters still removed the IEEE conference records. Database limiters therefore remove relevant records without a log; their role is taken over by the logged pipeline rules and the screening criteria. |
+| Hit counts | EBSCO shows a total (top of the result list, before its cross-collection deduplication) and a unique count (end of the list). Both are logged; the unique count equals the exported records and is reported in PRISMA as records identified, with a note on EBSCO's automatic deduplication. |
 | Normative documents | Selected by rule, outside PRISMA (§6) |
 
 ## 2. Facets (derived from codebook v2)
@@ -56,7 +58,8 @@ OR "Cloud Controls Matrix" OR "CSA" OR framework* OR standard*
 
 Several v1 includes are **not** multi-cloud studies; they are cloud security
 **framework comparisons**: Hegde et al. 2023, Aljarrah et al. 2024, and
-possibly Alouffi et al. 2021. AlGhamdi et al. 2020 and Pöhn & Hillmann 2021
+possibly Alouffi et al. 2021. (Aljarrah et al. 2024 has no cloud context and is
+not eligible under Option 2; see §4.1 and `gold_set.csv` GS-04, 2026-11-30.) AlGhamdi et al. 2020 and Pöhn & Hillmann 2021
 came from citation tracking and contain no multi-cloud terms. Facet A cannot
 retrieve them. Choose one of:
 
@@ -102,16 +105,23 @@ exact string as executed in the iteration log.
    *As built (2026-11-30):* the v1 includes re-checked against the v2 criteria
    (6 of 10 eligible), candidates from the v1 SLRs' reference lists and targeted
    searches (round 1), and backward/forward citation chains of the accepted
-   papers (round 2). Result: 14 papers in the recall denominator (ST1: 8, ST2: 6);
+   papers (round 2). Result: 13 papers in the recall denominator (ST1: 8, ST2: 5);
    every candidate and decision is recorded in `gold_set.csv`. Framework-comparison
    studies in a cloud context (ST2) proved scarce even after exhaustive citation
    chaining; this is reported as a finding.
+   *Correction (TL, 2026-11-30, after the first pilot runs):* GS-04 (Aljarrah et al.
+   2024, v1 STU-04) was removed from the denominator (14 → 13). Its title, abstract
+   and subject terms contain no cloud reference, so it fails the T1 criteria that
+   were in place before the pilot. The error was found while analysing why the
+   pilot strings missed it; this is stated here because the trigger was a search
+   result. The paper is cited as background (framework-comparison method) and the
+   exclusion is listed among the differences from v1.
 2. Run each variant and export the results. Then run `slr_pipeline.py recall` to obtain the gold-set recall.
-3. **Acceptance:** pooled recall over both streams ≥ 0.90 (with the 14-paper
+3. **Acceptance:** pooled recall over both streams ≥ 0.90 (with the 13-paper
    gold set: at most one miss), reported separately for ST1 and ST2, with every
    missed paper analysed under step 5. *Decision TL, 2026-11-30, before the first
-   pilot search:* a per-stream threshold of 0.90 is not meaningful with 6 ST2
-   papers (one miss = 0.83), so the gate is applied to the pooled set. Among accepted variants, choose the one with the fewest records after deduplication and rule filtering. Report every variant's hits, recall and estimated precision in the iteration log.
+   pilot search:* a per-stream threshold of 0.90 is not meaningful with 5 ST2
+   papers (one miss = 0.80), so the gate is applied to the pooled set. Among accepted variants, choose the one with the fewest records after deduplication and rule filtering. Report every variant's hits, recall and estimated precision in the iteration log.
 4. **Precision estimate:** screen a random sample of 100 records of the chosen variant (or all, if fewer). Report the proportion included.
 5. **Missed gold papers:** inspect each one and document why it was missed. If a missed paper reveals a missing synonym, add the synonym to the facets and re-run, logging the new iteration.
 
@@ -141,7 +151,7 @@ NIST SP 800-53).
 
 ## 7. Screening
 
-- **Title/abstract:** one screener on all records (ASReview prioritisation allowed; stopping rule: stop once ≥50% of records are screened **and** the last 100 consecutive decisions were exclusions). A second screener independently screens, blind to screener 1, all records the first included plus a random 10% of the excluded and of the unscreened records (`slr_pipeline.py sample`, fixed seed). Report agreement and the estimated number of missed includes.
+- **Title/abstract** (decision TL, 2026-11-30): three screeners, blind (Rayyan blind mode). Screener 1 screens all records. The second decision is split between screeners 2a and 2b, on two random halves of the records (seed 20261130). A screener who finishes their half continues with the other half; if time runs out, the original halves are the commitment. Every record thus receives at least two independent decisions; a record included by any screener goes to full text. Agreement is reported per screener pair (Cohen's κ). Calibration on 15–20 records outside the main set precedes screening. Screener 2b (co-author of v1) knows the v1 includes; under the any-include rule this can only add full-text candidates, not lose studies. Search date and cut-off: 30 Nov 2026.
 - **Full text:** two reviewers independently; disagreements are adjudicated and logged.
 - **Eligibility criteria:** as v1 (`01_search/search_strategy.md`), with the date window updated and the indexing criterion replaced by "retrieved by the registered search or snowballing".
 

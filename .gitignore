@@ -33,3 +33,8 @@ venv/
 # Second-screener answer keys: keep local until screener 2 has delivered,
 # then add with `git add -f`.
 *_KEY_do_not_share.csv
+
+# EBSCO exports and run outputs contain publisher abstracts: keep local (2026-12-01)
+v2/search/exports/*.csv
+v2/search/exports/*.bib
+v2/runs/*/

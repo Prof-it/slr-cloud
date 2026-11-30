@@ -44,7 +44,7 @@ flowchart LR
 | 1 | Gold set (Task G) | SS | 5 | — | 28 Nov |
 | 1 | Decide open protocol points; freeze and register protocol | TL | 2 | — | 28 Nov |
 | 2 | Pilot variants, recall per stream; final run, pipeline, snowballing (Tasks S, P) | TL | 4 | 1 | 2 Dec |
-| — | **Gate 1:** recall ≥ 0.90 per stream, else add synonym/database and rerun step 2 | TL | — | 2 | 2 Dec |
+| — | **Gate 1:** pooled recall ≥ 0.90 over both streams (≤ 1 miss of 14), reported per stream, else add synonym/database and rerun step 2 | TL | — | 2 | 2 Dec |
 | 3 | First title/abstract screening of all records (Task T1) | SHK | 4–6 | Gate 1 | 6 Dec |
 | 3 | Blind second screening of the sample (Task T2) | TL | 3–4 | T1 | 6 Dec |
 | 4 | Full-text eligibility + quality, independently (Task F) | SHK, SS | 4 each | 3 | 11 Dec |

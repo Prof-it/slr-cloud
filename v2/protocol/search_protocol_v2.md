@@ -98,8 +98,20 @@ exact string as executed in the iteration log.
    - a manual check of 2–3 core venues (e.g. Journal of Cloud Computing, IEEE CLOUD, Computers & Security) for the date window.
 
    Target: 15–25 papers. Record the source of each entry.
+
+   *As built (2026-11-30):* the v1 includes re-checked against the v2 criteria
+   (6 of 10 eligible), candidates from the v1 SLRs' reference lists and targeted
+   searches (round 1), and backward/forward citation chains of the accepted
+   papers (round 2). Result: 14 papers in the recall denominator (ST1: 8, ST2: 6);
+   every candidate and decision is recorded in `gold_set.csv`. Framework-comparison
+   studies in a cloud context (ST2) proved scarce even after exhaustive citation
+   chaining; this is reported as a finding.
 2. Run each variant and export the results. Then run `slr_pipeline.py recall` to obtain the gold-set recall.
-3. **Acceptance:** recall ≥ 0.90. Among accepted variants, choose the one with the fewest records after deduplication and rule filtering. Report every variant's hits, recall and estimated precision in the iteration log.
+3. **Acceptance:** pooled recall over both streams ≥ 0.90 (with the 14-paper
+   gold set: at most one miss), reported separately for ST1 and ST2, with every
+   missed paper analysed under step 5. *Decision TL, 2026-11-30, before the first
+   pilot search:* a per-stream threshold of 0.90 is not meaningful with 6 ST2
+   papers (one miss = 0.83), so the gate is applied to the pooled set. Among accepted variants, choose the one with the fewest records after deduplication and rule filtering. Report every variant's hits, recall and estimated precision in the iteration log.
 4. **Precision estimate:** screen a random sample of 100 records of the chosen variant (or all, if fewer). Report the proportion included.
 5. **Missed gold papers:** inspect each one and document why it was missed. If a missed paper reveals a missing synonym, add the synonym to the facets and re-run, logging the new iteration.
 

@@ -302,11 +302,18 @@ def cmd_recall(a):
             best = max(((difflib.SequenceMatcher(None, t, k).ratio(), k) for k in titles if k[:10] == t[:10]), default=(0, None))
             if best[0] >= 0.93: hit, how = titles[best[1]], f"fuzzy-title({best[0]:.2f})"
         found += bool(hit)
-        rows.append({"gold_id": g.get("gold_id"), "title": g.get("title"), "found": "Y" if hit else "N", "match": how,
-                     "record_id": hit["record_id"] if hit else ""})
-    write_csv(os.path.join(a.run, "04_recall_report.csv"), rows, ["gold_id", "title", "found", "match", "record_id"])
+        rows.append({"gold_id": g.get("gold_id"), "stream": g.get("stream", ""), "title": g.get("title"),
+                     "found": "Y" if hit else "N", "match": how, "record_id": hit["record_id"] if hit else ""})
+    write_csv(os.path.join(a.run, "04_recall_report.csv"), rows, ["gold_id", "stream", "title", "found", "match", "record_id"])
     rec = round(found / len(gold), 3) if gold else None
-    log(a.run, "recall", stage=fname, gold_total=len(gold), gold_found=found, recall=rec,
+    by_stream = {}
+    for r in rows:
+        st = r["stream"] or "(none)"
+        d = by_stream.setdefault(st, {"found": 0, "total": 0})
+        d["total"] += 1; d["found"] += r["found"] == "Y"
+    for d in by_stream.values():
+        d["recall"] = round(d["found"] / d["total"], 3)
+    log(a.run, "recall", stage=fname, gold_total=len(gold), gold_found=found, recall=rec, by_stream=by_stream,
         missed=[r["gold_id"] for r in rows if r["found"] == "N"])
 
 # ------------------------------------------------------------------ OpenAlex
@@ -428,7 +435,9 @@ def cmd_prisma(a):
         print(f"Records to screen: {f['records_out']}")
     if "recall" in last:
         r = last["recall"]
-        print(f"Gold-set recall: {r['gold_found']}/{r['gold_total']} = {r['recall']}  missed {r['missed']}")
+        print(f"Gold-set recall (pooled): {r['gold_found']}/{r['gold_total']} = {r['recall']}  missed {r['missed']}")
+        for st, d in sorted(r.get("by_stream", {}).items()):
+            print(f"  {st}: {d['found']}/{d['total']} = {d['recall']}")
 
 # ------------------------------------------------------ second-screener sample
 def cmd_sample(a):

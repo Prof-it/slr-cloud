@@ -25,7 +25,7 @@ gate fails, everything after it moves. Owners: **TL** lead, **SS** Sahel,
 ```mermaid
 flowchart LR
   P["1 Prepare ✓<br/>SS: gold set<br/>TL: protocol"]
-  S["2 Search ✓ 30 Nov<br/>TL: final run<br/>1757 records"]
+  S["2 Search ✓ 30 Nov<br/>TL: final run<br/>1693 records"]
   T["3 Screen, blind<br/>SHK: all records<br/>TL + SS: random halves"]
   F["4 Full text<br/>SHK + SS"]
   C["5 Code<br/>SHK + SS"]
@@ -61,7 +61,7 @@ flowchart LR
 | 6 | Approve final manuscript | SS | 1 | 6 | 30 Dec |
 | 6 | Submit to JCC | TL | — | all | 31 Dec |
 
-Expected totals: **SHK ≈ 27 h** (plus 1 h setup; screening of all 1757 records ≈ 12 h), **SS ≈ 27 h** (incl. ≈ 6 h second screening). Hours
+Expected totals: **SHK ≈ 27 h** (plus 1 h setup; screening of all 1693 records ≈ 12 h), **SS ≈ 27 h** (incl. ≈ 6 h second screening). Hours
 for screening and coding scale with the record and source counts: about
 20–30 s per title/abstract and 8–10 min per coded cell. If more than 25
 sources are included, the double-coded share drops from 30 % to 25 %
@@ -274,10 +274,13 @@ original halves are the commitment. A record that
 **any** screener includes goes to full text (Task F); title/abstract
 disagreements need no adjudication.
 
-**Input:** `v2/runs/2026-11-30_EBSCO_FINAL/05_screening.ris` (1757 records,
-search date 30 Nov 2026). Each record carries the keyword `split-1` (879
-records) or `split-2` (878 records), assigned at random
-(`slr_pipeline.py export --split-seed 20261130`).
+**Input:** `v2/runs/2026-11-30_EBSCO_FINAL/05_screening.ris` (1705 records,
+search date 30 Nov 2026). Each record carries the keyword `split-1` (853
+records) or `split-2` (852 records), assigned at random
+(`slr_pipeline.py export --split-seed 20261130`). After the Rayyan duplicate
+check on 1 Dec 2026 (17 pairs: 12 deleted, 5 not duplicate; see
+`v2/screening/rayyan_duplicate_log.csv`), **1693 records** are screened:
+848 in `split-1`, 845 in `split-2`.
 
 **Pace.** At most about **2 hours per day**. Do not rush: accuracy matters more
 than speed. At 20–30 s per record, S1 needs about 12 h (6 working days),
@@ -290,8 +293,17 @@ S2a and S2b about 6 h each for their half.
 3. Add the exclusion reasons `not-multicloud`, `no-governance`,
    `technical-only`, `not-research`, `not-peer-reviewed`, `other`, and the
    labels `ST1` and `ST2`.
-4. Rayyan may flag possible duplicates: **do not resolve them**. Deduplication
-   is done and logged by the pipeline.
+4. Run Rayyan's duplicate detection once, before inviting anyone, and resolve
+   each pair **by hand** (never the auto-resolver): the same paper in two
+   copies (one without DOI or with broken characters) → *Delete* the worse
+   copy; two versions of the same deposit (e.g. Zenodo) → keep the **latest**
+   version; a preprint or repository copy of a published article → keep the
+   publisher version; conference and journal version, or the same title in different
+   years or venues → *Not duplicate* (separate reports, linked at full text);
+   different papers with similar titles → *Not duplicate*. Note the number
+   deleted: it goes into PRISMA as "duplicates removed in Rayyan". Log every
+   deletion, and every pair kept with a notable reason (e.g. an integrity
+   concern), in `v2/screening/rayyan_duplicate_log.csv`.
 
 ### Calibration (kick-off meeting, about 30 min)
 All three screen the same 15–20 records from `v2/screening/trial/trial_40.ris`

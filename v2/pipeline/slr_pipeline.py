@@ -32,7 +32,7 @@ def norm_title(t):
 def norm_doi(d):
     if not d:
         return ""
-    m = re.search(r"10\.\d{4,9}/[^\s\"'<>;,]+", str(d))
+    m = re.search(r"10\.\d{4,9}/[^\s\"'<>;,]+", urllib.parse.unquote(str(d)))   # %2f etc. (known issue #16)
     return m.group(0).rstrip(".)]").lower() if m else ""
 
 def year_of(*vals):
@@ -413,6 +413,18 @@ def cmd_export(a):
         first = set(idx[: (len(recs) + 1) // 2])
         for i, r in enumerate(recs):
             r["split"] = "split-1" if i in first else "split-2"
+    # strip characters outside the Basic Multilingual Plane (emoji etc.): Rayyan's importer fails on them
+    for r in recs:
+        for k in ("title", "abstract", "authors", "venue"):
+            if r.get(k):
+                r[k] = "".join(ch for ch in r[k] if ord(ch) <= 0xFFFF)
+    # some repository records carry a whole article as "abstract"; cap for the screening tool
+    MAX_AB = 5000
+    truncated = 0
+    for r in recs:
+        if len(r.get("abstract", "")) > MAX_AB:
+            r["abstract"] = r["abstract"][:MAX_AB].rsplit(" ", 1)[0] + " [abstract truncated]"
+            truncated += 1
     cols = ["record_id", "split", "title", "abstract", "authors", "year", "venue", "doc_type", "doi", "url", "sources", "merged_ids"]
     write_csv(os.path.join(a.run, "05_screening.csv"), recs, cols)
     with open(os.path.join(a.run, "05_screening.ris"), "w", encoding="utf-8") as f:
@@ -424,11 +436,11 @@ def cmd_export(a):
                 f.write(f"AU  - {au}\n")
             if r.get("split"):
                 f.write(f"KW  - {r['split']}\n")
-            for tag, k in (("PY", "year"), ("JO", "venue"), ("DO", "doi"), ("UR", "url"), ("AB", "abstract")):
+            for tag, k in (("PY", "year"), ("JO", "venue"), ("DO", "doi"), ("AB", "abstract")):
                 if r.get(k):
                     f.write(f"{tag}  - {r[k]}\n")
             f.write("ER  - \n\n")
-    log(a.run, "export", records_out=len(recs), split_seed=a.split_seed, files=["05_screening.csv", "05_screening.ris"])
+    log(a.run, "export", records_out=len(recs), split_seed=a.split_seed, abstracts_truncated=truncated, files=["05_screening.csv", "05_screening.ris"])
 
 def cmd_prisma(a):
     entries = [json.loads(l) for l in open(os.path.join(a.run, "run_log.jsonl"), encoding="utf-8")]

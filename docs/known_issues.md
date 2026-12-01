@@ -88,4 +88,39 @@ OpenAIRE record was merged into it. `F-PREPRINT` keeps these groups for screenin
 screening file then shows arXiv metadata (venue, type). Fix: prefer publisher records in
 `_quality` before the final run is exported.
 Fixed: `_quality` now ranks records from repository sources (`edsarx`, `edsbas`, `edsoai`)
-last. Final run `2026-11-30_EBSCO_FINAL`: no arXiv record survives; 1757 records to screen.
+last. Final run `2026-11-30_EBSCO_FINAL`: no arXiv record survives. After the Rayyan duplicate check (2026-12-01: retractions, supplementary files and preprint-server copies added as rules), 1705 records uploaded; 12 duplicates removed in Rayyan (17 pairs checked, 5 not duplicates), 1693 records screened.
+
+## 16. URL-encoded DOIs not matched in dedup (fixed for later runs, 2026-12-01)
+`norm_doi` did not decode `%2f`, so `10.1155/2022%2f2600712` (BASE) and
+`10.1155/2022/2600712` (OpenAIRE) were not merged. One such record in the final
+screening set; resolved in Rayyan and logged in `v2/screening/rayyan_duplicate_log.csv`.
+`norm_doi` now URL-decodes. The final run is not re-run, so its counts match the
+uploaded Rayyan set; the fix applies to later runs (OpenAlex cross-check, snowballing).
+
+## 17. Wrong DOI in an EBSCO record (data-quality finding, 2026-12-01)
+EBSCO record `194275597` ("A Lifecycle Governance Control Plane for Securing AI
+Workloads in Multi-Cloud Environments", J. Business and Management Studies 8(7))
+carries DOI `10.32996/jbms.2026.8.7.5`, which Crossref registers for a different
+article in the same issue (Yakimov, FMCG leadership, pp. 71-84). The correct DOI
+is `.6` (pp. 85-92), as in the OpenAIRE record. Resolved in Rayyan (record with
+`.6` kept) and logged in `v2/screening/rayyan_duplicate_log.csv`. Consequence:
+DOIs from EBSCO are not checked against Crossref; for included studies, verify
+the DOI before citing (Task W).
+
+## 18. Wrong publication year in a BASE record (data-quality finding, 2026-12-01)
+BASE record `edsbas.18F536D2` ("SOC for Cybersecurity & SOC 2 for Service
+Organizations – An empirical study on industry's perspective", Makhija, DOI
+`10.62458/jafess.160224.6(2)19-29`) is dated 2025, but its own source field gives
+J. Accounting, Finance, Economics, and Social Sciences, Vol. 6 No. 2 (2021),
+pp. 19-29: 2025 is the harvest date. Kept in Rayyan over the 2021 copy without
+DOI (logged in `v2/screening/rayyan_duplicate_log.csv`). Cite as 2021.
+Consequence: BASE years can be harvest years; for included studies, verify the
+year with the DOI record before coding and citing (Task W), together with #17.
+
+## 19. Incomplete author list in Zenodo/BASE metadata (data-quality finding, 2026-12-01)
+`zenodo.16721834` (CloudX-DefNet, Mazedan Computer Engineering Transactions 6(2),
+2025) names two authors on the article itself (Lodha & Rokade), but the deposit
+metadata harvested by BASE lists only the depositor. Any tool that reads metadata
+alone (EBSCO, Rayyan, the pipeline) loses the second author. Consequence, together
+with #17 and #18: for included studies, take DOI, year **and authors** from the
+article or the publisher record, not from repository metadata (Task W).

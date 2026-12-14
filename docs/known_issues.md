@@ -124,3 +124,14 @@ metadata harvested by BASE lists only the depositor. Any tool that reads metadat
 alone (EBSCO, Rayyan, the pipeline) loses the second author. Consequence, together
 with #17 and #18: for included studies, take DOI, year **and authors** from the
 article or the publisher record, not from repository metadata (Task W).
+
+## 20. Title and abstract do not match (data-quality finding, 2026-12-14)
+Record `EBSCO:edsbas.E5E340CC` (Rayyan key 798172589; Li & Li, J. Computational
+Methods in Sciences and Engineering, 2025, DOI `10.1177/14727978251318994`):
+the title is about dynamic management of business-administration teaching
+resources in cloud computing, but the abstract describes a railway train-control
+(ZC) system with SIL4 safety and blockchain. Flagged by S2b in
+`v2/screening/2026-11-30_EBSCO_FINAL_S2b_notes.md`. Decision (TL): **exclude**
+at title/abstract (reason `other`: incoherent record, no multi-cloud governance
+content either way). Not checked whether the mismatch is in the article itself
+or only in the BASE metadata.

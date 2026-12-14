@@ -50,10 +50,11 @@ flowchart LR
 | 2 | Pilot variants, recall per stream; final run, pipeline, snowballing (Tasks S, P) | TL | 4 | 1 | 2 Dec |
 | — | **Gate 1:** pooled recall ≥ 0.90 over both streams (≤ 1 miss of 13), reported per stream, else add synonym/database and rerun step 2 | TL | — | 2 | 2 Dec |
 | 3 | Title/abstract screening, blind (Task T1): S1 all records; S2a/S2b on random halves, max ≈2 h/day | SHK; TL, SS | ≈12; ≈6 each | Gate 1 | mid-Dec |
-| 4 | Full-text eligibility + quality, independently (Task F) | SHK, SS | 4 each | 3 | 11 Dec |
+| 4 | Full-text eligibility + quality, independently (Task F) | SS, TL | by count | 3 | after consolidation |
 | — | **Gate 2:** included set final by 11 Dec, else submit in January | TL | — | 4 | 11 Dec |
-| 5 | Codebook frozen; term counts, coding forms | TL | 2 | Gate 2 | 12 Dec |
-| 5 | Calibration (2 h) + split coding (Task C) | SHK, SS | ~11 each | forms | 20 Dec |
+| 5 | Codebook review (SS), freeze v2.0 (TL); term counts, coding forms | SS, TL | 2 each | — | 18 Dec |
+| 5 | Calibration SS + TL on 1 non-principal framework (e.g. ISO/IEC 27017); SS codes the 3 principal frameworks (Task C) | SS | ≈6 | freeze | Dec |
+| 5 | Calibration SHK on 1 study; SHK codes frameworks + study cells; SS study cells (Task C) | SHK, SS | ≈11 SHK | Gate 2 | Jan |
 | — | **Gate 3:** α ≥ 0.667, else revise rules once and recode a sample | TL | — | 5 | 20 Dec |
 | 5 | Adjudication, gap rule, tables, figures; LLM pass (Task L) | TL | 6 | Gate 3 | 22 Dec |
 | 6 | Intro, Related Work, Methods (start now) | TL | — | 1 | 20 Dec |
@@ -61,7 +62,7 @@ flowchart LR
 | 6 | Approve final manuscript | SS | 1 | 6 | 30 Dec |
 | 6 | Submit to JCC | TL | — | all | 31 Dec |
 
-Expected totals: **SHK ≈ 27 h** (plus 1 h setup; screening of all 1693 records ≈ 12 h), **SS ≈ 27 h** (incl. ≈ 6 h second screening). Hours
+Expected totals (revised 2026-12-15): **SHK** = screening done so far (ended 14 Dec) + ≈ 11 h coding in January, no full-text review; **SS** = full screening (done) + codebook review, framework coding, full-text review and study-cell coding. Hours
 for screening and coding scale with the record and source counts: about
 20–30 s per title/abstract and 8–10 min per coded cell. If more than 25
 sources are included, the double-coded share drops from 30 % to 25 %
@@ -71,9 +72,9 @@ sources are included, the double-coded share drops from 30 % to 25 %
 
 | Role | Who | Tasks in this README |
 |---|---|---|
-| **Lead (TL)** | Prof. Dr. Tianxiang Lu | First and corresponding author. Owns the protocol and codebook; decides open questions; approves the gold set; runs the searches and the pipeline (Tasks S, P); screens as **S2a** on random half `split-1` (Task T1); issues coding forms and term counts; **adjudicates** screening, full-text and coding disagreements (does not code) |
-| **Co-author (SS)** | Sahel Sabazadeh | Task G (gold set), Task T1 as screener **S2b** on random half `split-2`, Task F as reviewer **R2**, Task C as coder **C2**, approval of the final manuscript |
-| **SHK-A** | Student assistant A | Task T1 as screener **S1**, Task F as reviewer **R1**, Task C as coder **C1** |
+| **Lead (TL)** | Prof. Dr. Tianxiang Lu | First and corresponding author. Owns the protocol and codebook; decides open questions; approves the gold set; runs the searches and the pipeline (Tasks S, P); screens as **S2a** on random half `split-1` and completes SHK's unscreened records (Task T1); reviewer **R2** in Task F; issues coding forms and term counts; **adjudicates** screening and coding disagreements (does not code); full-text disagreements are resolved by consensus with R1 |
+| **Co-author (SS)** | Sahel Sabazadeh | Task G (gold set), Task T1 as screener **S2b** (completed both halves), codebook review, Task F as reviewer **R1**, Task C as coder **C2**, approval of the final manuscript |
+| **SHK-A** | Student assistant A | Task T1 as screener **S1** (until 15 Dec), Task C as coder **C1** (January) |
 
 **Coders and adjudication.** SHK-A (C1) and SS (C2) code independently and
 blind to each other; TL adjudicates as a non-coder. Coding is split
@@ -274,6 +275,17 @@ original halves are the commitment. A record that
 **any** screener includes goes to full text (Task F); title/abstract
 disagreements need no adjudication.
 
+**Revision (TL, 2026-12-15).** SS screened all records (both halves). SHK's
+screening ended on 14 Dec 2026 for capacity reasons; her decisions so far
+count, and TL screens every record she left (filter: *at most 1 decision*),
+so every record still receives at least two independent decisions. Because
+SS included 41 % of all records (688 of 1693 incl. *maybe*), the any-include
+rule would send about 700 records to full text. Title/abstract
+disagreements are therefore **adjudicated by TL** after unblinding, instead
+of going to full text automatically. TL also checks a random sample of 40
+SS inclusions against the criteria. The rule was changed because of the
+volume, before any pairwise agreement was looked at.
+
 **Input:** `v2/runs/2026-11-30_EBSCO_FINAL/05_screening.ris` (1705 records,
 search date 30 Nov 2026). Each record carries the keyword `split-1` (853
 records) or `split-2` (852 records), assigned at random
@@ -352,7 +364,9 @@ the criteria below. No separate trial review.
 2. Report agreement per pair (S1–S2a, S1–S2b; Cohen's κ and percent
    agreement) on the records both screened, and how many records were
    screened by three people.
-3. Every record included by any screener goes to Task F.
+3. Records included by both screeners go to Task F. TL adjudicates every
+   disagreement (revision 2026-12-15) and logs it in
+   `v2/screening/2026-11-30_EBSCO_FINAL_adjudication.csv`.
 
 ---
 
@@ -410,10 +424,11 @@ TL confirms receipt of both forms. Do not look at the earlier (v1) coding
 
 ---
 
-## Task F — Full-text eligibility and quality scores (R1 = SHK-A, R2 = SS)
+## Task F — Full-text eligibility and quality scores (R1 = SS, R2 = TL)
 
 R1 and R2 decide every full text independently, including the v1 studies;
-TL adjudicates. SS judges the v1 studies from the full text and the criteria,
+disagreements are resolved by consensus between R1 and R2 (revision
+2026-12-15: SHK no longer reviews full texts). SS judges the v1 studies from the full text and the criteria,
 not from her v1 decisions.
 
 For each record, enter in `v2/screening/<final run ID>_FT_<your ID>.csv`:

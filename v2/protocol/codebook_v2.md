@@ -1,7 +1,8 @@
 # Codebook v2 — Generic Coverage (G) vs. Multi-Cloud Operationalisation (M)
 
-**Status: DRAFT for author review (TL, SS). Freeze before calibration; any later
-change is versioned (v2.1, ...) and logged in the change log below.**
+**Status: FROZEN v2.0 (TL, 2026-12-15), for calibration and coding. SS's review
+comments are incorporated as v2.1; any later change is versioned and logged in
+the change log below, and cells already coded are re-checked against it.**
 
 ## 1. Purpose and what changes from v1
 
@@ -129,7 +130,7 @@ supported only by (1), without literature evidence, are labelled
 
 ## 9. Coding procedure and reliability
 
-1. **Calibration:** both coders and the adjudicator code 2 sources (1 framework, 1 study) jointly. These cells are excluded from agreement statistics. Rules are clarified and the codebook is frozen. *Revision 2026-12-15:* calibration runs in two steps because C1 starts in January: C2 and the adjudicator calibrate on 1 framework outside the three principal ones (e.g. ISO/IEC 27017) in December, so that all principal-framework cells stay in the agreement statistics; C1 joins on 1 study in January.
+1. **Calibration:** both coders and the adjudicator code 2 sources (1 framework, 1 study) jointly. These cells are excluded from agreement statistics. Rules are clarified and the codebook is frozen. *Revision 2026-12-15:* calibration is one joint session on 15 Dec 2026 on selected cells of a framework outside the three principal ones (BSI C5:2020, `v2/coding/calibration.csv`), so that all principal-framework cells stay in the agreement statistics. If C2 cannot attend, C2 codes the same cells alone, compares them with the session's consensus coding and resolves differences with the adjudicator in writing; this is logged. Calibration on a study follows once the included set is final.
 2. **Independent coding (split design, fixed before coding):** all cells of the three principal frameworks are coded by both coders, because the gap rule (§8) depends on them. Of the remaining study cells, a random 30 % (seed recorded; 25 % if more than 25 sources are included) is coded by both; the rest is divided evenly and coded by one coder each. Coders work blind to each other and without consulting v1 ratings, using the coding form (`coding_form_v2.xlsx`). C2 (SS) produced the v1 coding; the safeguards and the pre-specified anchoring check are in `v2/README.md` §1 and are reported as a limitation.
 3. **Agreement:** computed per scale on the double-coded cells only (frameworks and the random sample; reported separately and pooled). Report Krippendorff's α (ordinal) for G and M separately, percent agreement, and Gwet's AC1. Report κ only alongside AC1, given skewed categories. Aspects use per-code agreement (Jaccard).
 4. **Threshold:** α ≥ 0.667 to proceed. Below that, revise rules once, re-code a fresh sample, and report both rounds.
@@ -142,3 +143,4 @@ supported only by (1), without literature evidence, are labelled
 | v2.0-draft | 2026-10-20 | Initial draft from v1 audit (A01–A17) | Drafted for TL |
 | v2.0-draft | 2026-11-24 | §9.2–9.3: split double coding (frameworks + 30 % random sample); coders C1 = SHK-A, C2 = SS (v1 coder, safeguards in v2/README §1); TL adjudicates as non-coder | TL |
 | v2.0-draft | 2026-12-14 | §9.1: two-step calibration (C2 + adjudicator in Dec, C1 in Jan); C2 codes the principal frameworks before C1 | TL |
+| **v2.0** | 2026-12-15 | Frozen for calibration and coding. §9.1: joint calibration on 15 Dec on BSI C5 (C2 asynchronously if absent); SS review comments to follow as v2.1 | TL |

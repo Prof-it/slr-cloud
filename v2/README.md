@@ -52,9 +52,11 @@ flowchart LR
 | 3 | Title/abstract screening, blind (Task T1): S1 all records; S2a/S2b on random halves, max ≈2 h/day | SHK; TL, SS | ≈12; ≈6 each | Gate 1 | mid-Dec |
 | 4 | Full-text eligibility + quality, independently (Task F) | SS, TL | by count | 3 | after consolidation |
 | — | **Gate 2:** included set final by 11 Dec, else submit in January | TL | — | 4 | 11 Dec |
-| 5 | Codebook review (SS), freeze v2.0 (TL); term counts, coding forms | SS, TL | 2 each | — | 18 Dec |
-| 5 | Calibration SS + TL on 1 non-principal framework (e.g. ISO/IEC 27017); SS codes the 3 principal frameworks (Task C) | SS | ≈6 | freeze | Dec |
-| 5 | Calibration SHK on 1 study; SHK codes frameworks + study cells; SS study cells (Task C) | SHK, SS | ≈11 SHK | Gate 2 | Jan |
+| 5 | Freeze codebook v2.0 (TL); coding forms for the 3 principal frameworks (`v2/coding/forms/`) | TL | 1 | — | 15 Dec |
+| 5 | Joint calibration on BSI C5 (45 min; SS asynchronously if absent) | TL, SHK, SS | 1 | freeze | 15 Dec |
+| 5 | Codebook review → v2.1 (SS) | SS | 2 | — | Dec |
+| 5 | Code the 3 principal frameworks independently, own schedule (Task C) | SHK, SS | ≈5 each | calibration | mid-Jan |
+| 5 | Code study cells (split design, Task C) | SHK, SS | by count | Gate 2 | Jan |
 | — | **Gate 3:** α ≥ 0.667, else revise rules once and recode a sample | TL | — | 5 | 20 Dec |
 | 5 | Adjudication, gap rule, tables, figures; LLM pass (Task L) | TL | 6 | Gate 3 | 22 Dec |
 | 6 | Intro, Related Work, Methods (start now) | TL | — | 1 | 20 Dec |
@@ -62,7 +64,7 @@ flowchart LR
 | 6 | Approve final manuscript | SS | 1 | 6 | 30 Dec |
 | 6 | Submit to JCC | TL | — | all | 31 Dec |
 
-Expected totals (revised 2026-12-15): **SHK** = screening done so far (ended 14 Dec) + ≈ 11 h coding in January, no full-text review; **SS** = full screening (done) + codebook review, framework coding, full-text review and study-cell coding. Hours
+Expected totals (revised 2026-12-15): **SHK** = screening done so far (ended 15 Dec) + ≈ 11 h coding from 15 Dec, no full-text review; **SS** = full screening (done) + codebook review, framework coding, full-text review and study-cell coding. Hours
 for screening and coding scale with the record and source counts: about
 20–30 s per title/abstract and 8–10 min per coded cell. If more than 25
 sources are included, the double-coded share drops from 30 % to 25 %
@@ -74,7 +76,7 @@ sources are included, the double-coded share drops from 30 % to 25 %
 |---|---|---|
 | **Lead (TL)** | Prof. Dr. Tianxiang Lu | First and corresponding author. Owns the protocol and codebook; decides open questions; approves the gold set; runs the searches and the pipeline (Tasks S, P); screens as **S2a** on random half `split-1` and completes SHK's unscreened records (Task T1); reviewer **R2** in Task F; issues coding forms and term counts; **adjudicates** screening and coding disagreements (does not code); full-text disagreements are resolved by consensus with R1 |
 | **Co-author (SS)** | Sahel Sabazadeh | Task G (gold set), Task T1 as screener **S2b** (completed both halves), codebook review, Task F as reviewer **R1**, Task C as coder **C2**, approval of the final manuscript |
-| **SHK-A** | Student assistant A | Task T1 as screener **S1** (until 15 Dec), Task C as coder **C1** (January) |
+| **SHK-A** | Student assistant A | Task T1 as screener **S1** (until 15 Dec), Task C as coder **C1** (calibration 15 Dec, then frameworks and study cells at her own pace) |
 
 **Coders and adjudication.** SHK-A (C1) and SS (C2) code independently and
 blind to each other; TL adjudicates as a non-coder. Coding is split
@@ -276,7 +278,7 @@ original halves are the commitment. A record that
 disagreements need no adjudication.
 
 **Revision (TL, 2026-12-15).** SS screened all records (both halves). SHK's
-screening ended on 14 Dec 2026 for capacity reasons; her decisions so far
+screening ends on 15 Dec 2026 for capacity reasons; her decisions so far
 count, and TL screens every record she left (filter: *at most 1 decision*),
 so every record still receives at least two independent decisions. Because
 SS included 41 % of all records (688 of 1693 incl. *maybe*), the any-include

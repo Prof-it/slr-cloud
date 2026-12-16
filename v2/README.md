@@ -76,18 +76,20 @@ sources are included, the double-coded share drops from 30 % to 25 %
 |---|---|---|
 | **Lead (TL)** | Prof. Dr. Tianxiang Lu | First and corresponding author. Owns the protocol and codebook; decides open questions; approves the gold set; runs the searches and the pipeline (Tasks S, P); screens as **S2a** on random half `split-1` and completes SHK's unscreened records (Task T1); reviewer **R2** in Task F; issues coding forms and term counts; **adjudicates** screening and coding disagreements (does not code); full-text disagreements are resolved by consensus with R1 |
 | **Co-author (SS)** | Sahel Sabazadeh | Task G (gold set), Task T1 as screener **S2b** (completed both halves), codebook review, Task F as reviewer **R1**, Task C as coder **C2**, approval of the final manuscript |
-| **SHK-A** | Student assistant A | Task T1 as screener **S1** (until 15 Dec), Task C as coder **C1** (calibration 15 Dec, then frameworks and study cells at her own pace) |
+| **SHK-A** | Student assistant A | Task T1 as screener **S1** (until 15 Dec), Task C as coder **C1**: optional third coder from 2027 (v2.1) |
+| **Volunteer (WA)** | Wajiha Abbasi | Task C as coder **C3**: second framework coder from 16 Dec 2026 (v2.1); acknowledgement only |
 
-**Coders and adjudication.** SHK-A (C1) and SS (C2) code independently and
-blind to each other; TL adjudicates as a non-coder. Coding is split
+**Coders and adjudication.** WA (C3) and SS (C2) code independently and
+blind to each other (SHK-A as C1 optionally as a third coder); coding files go
+to TL by email, never into this repository, until double coding is complete; TL adjudicates as a non-coder. Coding is split
 (codebook §9): the three principal frameworks and a fixed random 30 % of the
 study cells are coded by both; the remaining study cells are divided evenly
 and coded by one coder each. Every resolution is logged
 in `v2/coding/adjudication_log.csv`
-(`cell_id, C1, C2, final, rule_applied, resolved_by, note`).
+(`cell_id, C1, C2, C3, final, rule_applied, resolved_by, note`).
 
 **SS's v1 exposure.** SS produced the v1 coding. This does not inflate
-agreement (α is computed against SHK-A, who has not seen v1), but it could carry
+agreement (α is computed against C3, who has not seen v1), but it could carry
 v1 judgements into v2. Safeguards:
 1. SS codes from the frozen codebook and the PDFs only, without opening the v1
    workbook, `03_coding/`, `05_synthesis/`, `docs/known_issues.md` or the
@@ -162,7 +164,7 @@ repository folder.
 
 **Naming rules used throughout:**
 - **Run ID:** `<date>_EBSCO_<variant>`, with the date as YYYY-MM-DD and the variant from protocol §3 (`V1`, `V1b`, `V2`, `V3`). Example: `2026-11-16_EBSCO_V2`.
-- **Screener and coder IDs:** `S1` (SHK-A), `S2a` (TL), `S2b` (SS), `R1`/`R2` (SHK-A/SS), `C1` (SHK-A), `C2` (SS).
+- **Screener and coder IDs:** `S1` (SHK-A), `S2a` (TL), `S2b` (SS), `R1`/`R2` (SHK-A/SS), `C1` (SHK-A), `C2` (SS), `C3` (WA).
 
 ---
 

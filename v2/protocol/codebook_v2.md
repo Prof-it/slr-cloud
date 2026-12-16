@@ -1,7 +1,7 @@
 # Codebook v2 — Generic Coverage (G) vs. Multi-Cloud Operationalisation (M)
 
-**Status: FROZEN v2.0 (TL, 2026-12-15), for calibration and coding. SS's review
-comments are incorporated as v2.1; any later change is versioned and logged in
+**Status: FROZEN v2.1 (TL, 2026-12-16), for coding; v2.0 frozen 2026-12-15. SS's review comments are incorporated in
+v2.1; any later change is versioned and logged in
 the change log below, and cells already coded are re-checked against it.**
 
 ## 1. Purpose and what changes from v1
@@ -74,10 +74,15 @@ allowed but triggers adjudicator review.
 - **R-M3b:** naming providers in an example, or listing cross-provider tools (e.g. Azure Arc, Anthos), is **not** a mechanism unless R-M3a(ii)–(iii) hold.
 - **R-M2a:** a cross-provider *problem* statement for the dimension → M2, even if well evidenced empirically. Evidence strength goes into E, not M.
 - **R-M2b:** advisory multi-cloud statements in normative documents ("should", "consider") without (ii)–(iii) → M2.
-- **R-G3a:** for normative documents, G3 requires a numbered control, subcategory or clause *and* either implementation guidance or a verifiable criterion; a clause title alone → G2.
+- **R-G3a:** for normative documents, G3 requires a numbered control, subcategory or clause *and* either implementation guidance or a verifiable criterion; a clause title alone → G2. Only the document listed in `frameworks.csv` is coded, not companion documents (e.g. ISO/IEC 27001 without ISO/IEC 27002). A numbered control statement that states a checkable requirement counts as a verifiable criterion (v2.1).
 - **R-G2a:** for academic studies, discussion that only cites other work for the capability → G1 unless the study analyses it.
 - **R-S:** S is coded from the source's stated scope (abstract, introduction, method), not from individual segments.
 - **R-ABS:** G1 or M1 requires a completed term search (§6). Without it the cell is `unresolved` and cannot be finalised.
+- **R-D4 (v2.1):** supplier or third-party controls are rated for D4 by whether they allocate obligations:
+  - **G3:** a numbered control or clause requires an explicit allocation of security responsibilities between provider and customer, with guidance or a verifiable criterion (e.g. responsibility matrix, obligations to be defined in the agreement);
+  - **G2:** security obligations must be agreed or assigned with suppliers or providers (contract, SLA) without specifying the split (e.g. generic supplier-agreement controls);
+  - **G1:** only supplier risk assessment, selection or monitoring, without allocation of obligations.
+  M is coded as usual (M1 unless cross-provider content). Record `R-D4` in `rule_applied`.
 - **R-NORM:** normativity (binding / voluntary / advisory) is recorded in N and **never** changes G or M. The guidance–obligation distinction (v1 CRPNG-2) is analysed from N × M, not coded into M.
 
 ## 5. Aspects (multi-select per cell; feed gap instances)
@@ -96,6 +101,9 @@ are proposed as new aspects through the change log (abductive extension).
 ## 6. Evidence requirements
 
 - **Positive ratings (G2/G3, M2/M3):** ≥1 verbatim quote of up to 50 words, with the **PDF page number** (not the journal page) and section heading.
+- **PDF page (v2.1):** `pdf_page` is the page's position in the PDF file (page 1 = first page of the file), not the number printed on the page.
+- **Non-PDF sources (v2.1):** for spreadsheets (e.g. CSA CCM) enter `tab / control ID / row` in `pdf_page` (e.g. `CCM / IAM-01 / 112`); for web pages, the URL with anchor and access date.
+- **Source copy (v2.1):** for each normative document, record in the Sources sheet (`notes`) the exact edition and where the copy was obtained (e.g. IU library, publisher download). Use only official or licensed copies; never commit standard texts or coding forms to the public repository.
 - **Absence (G1, M1):** record the term search performed in the full text. Use the dimension term list below plus the multi-cloud terms for M: `multi-cloud, multicloud, multiple cloud, cross-cloud, inter-cloud, federat*, heterogeneous provider*, CSPs`. Record the number of hits inspected.
 
 | Dim. | Minimum search terms |
@@ -144,3 +152,5 @@ supported only by (1), without literature evidence, are labelled
 | v2.0-draft | 2026-11-24 | §9.2–9.3: split double coding (frameworks + 30 % random sample); coders C1 = SHK-A, C2 = SS (v1 coder, safeguards in v2/README §1); TL adjudicates as non-coder | TL |
 | v2.0-draft | 2026-12-14 | §9.1: two-step calibration (C2 + adjudicator in Dec, C1 in Jan); C2 codes the principal frameworks before C1 | TL |
 | **v2.0** | 2026-12-15 | Frozen for calibration and coding. §9.1: joint calibration on 15 Dec on BSI C5 (C2 asynchronously if absent); SS review comments to follow as v2.1 | TL |
+| **v2.1** | 2026-12-16 | From SS's framework-coding notes: §6 PDF page = file position; non-PDF locator (tab / control ID / row); source edition and provenance recorded per normative document; §4.3 R-D4 (supplier controls: allocation G3 / agreement G2 / risk only G1); R-G3a: listed document only, numbered control statement counts as verifiable criterion. Cells already coded are re-checked against v2.1 | TL |
+| v2.1 | 2026-12-16 | Coders: C3 = Wajiha Abbasi (volunteer) is second framework coder with C2; C1 (SHK-A) optional third coder. Principal frameworks coded without joint calibration (written guidance v2.1 instead); reported as deviation | TL |

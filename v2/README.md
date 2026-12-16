@@ -53,7 +53,7 @@ flowchart LR
 | 4 | Full-text eligibility + quality, independently (Task F) | SS, TL | by count | 3 | after consolidation |
 | — | **Gate 2:** included set final by 11 Dec, else submit in January | TL | — | 4 | 11 Dec |
 | 5 | Freeze codebook v2.0 (TL); coding forms for the 3 principal frameworks (`v2/coding/forms/`) | TL | 1 | — | 15 Dec |
-| 5 | Joint calibration on BSI C5 (45 min; SS asynchronously if absent) | TL, SHK, SS | 1 | freeze | 15 Dec |
+| 5 | Joint calibration on BSI C5 (30 min; SS asynchronously if absent) | TL, SHK, SS | 1 | freeze | 15 Dec |
 | 5 | Codebook review → v2.1 (SS) | SS | 2 | — | Dec |
 | 5 | Code the 3 principal frameworks independently, own schedule (Task C) | SHK, SS | ≈5 each | calibration | mid-Jan |
 | 5 | Code study cells (split design, Task C) | SHK, SS | by count | Gate 2 | Jan |

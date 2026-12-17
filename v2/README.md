@@ -320,8 +320,17 @@ two main-review decisions count; the part B decision is recorded but not used.
    required (PRISMA 2020 reports only counts at this stage). Stream labels
    `ST1`/`ST2` are assigned at full text by R1/R2, not added retrospectively.
 6. **Frozen state:** SHK is set to viewer before unblinding; the export taken
-   right after unblinding (date and time recorded here) is the frozen
-   screening state; later changes in Rayyan do not count.
+   right after unblinding is the frozen screening state (main review:
+   `2026-12-17_22-09-36` export, 1693 records); later changes in Rayyan do not
+   count.
+7. **Records sent to part B (A2, fixed before outcomes were computed):** for
+   every record exported to part B because it lacked a definitive second
+   decision (643 with SS only, 54 with SS plus an SHK *maybe*), the part B
+   decision is the second decision; SHK's *maybe* on those 54 is recorded but
+   not used. The three part B records with a definitive SHK decision follow
+   the rule above (main review counts).
+8. **Three decisions (52 records: SS, SHK, TL):** majority of three, *maybe*
+   counting as include. All pairs enter the agreement statistics.
 
 **Input:** `v2/runs/2026-11-30_EBSCO_FINAL/05_screening.ris` (1705 records,
 search date 30 Nov 2026). Each record carries the keyword `split-1` (853

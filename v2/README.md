@@ -484,6 +484,39 @@ threshold 6/10). Decide on the full text; do not discuss with the other
 reviewer until TL has both files. TL logs every disagreement and its
 resolution.
 
+**Revision (TL, 2026-12-17): full-text screening in Rayyan.** Step-by-step guide with an annotated screenshot: `v2/screening/FULLTEXT_SCREENING.md`. Full texts are
+screened in a separate Rayyan review ("Multi-cloud SLR – full text", blind
+mode on), imported in batches (`ft-batch-1`: the 184 records decided at
+title/abstract on 17 Dec; later batches from resolved conflicts and part B).
+R1 retrieves each full text (IU library access or open access only) and
+saves a clean, unannotated copy as `<Rayyan ID of the full-text review>.pdf`
+in a OneDrive folder shared with TL only (Rayyan uploads need a paid plan for
+non-owners). Decisions are made in the Screening tab of this separate review;
+the export maps each Rayyan ID to its `record_id`. Only IU members screen in
+this review.
+
+- **Exclusion reasons (full text):** `not-multicloud`, `no-governance`,
+  `technical-only`, `not-research`, `not-peer-reviewed`, `not-retrieved`,
+  `duplicate-report` (same study as another included record), `low-quality`
+  (quality total below 6/10, see below), `other` (with a note). Rayyan's default reasons are not used.
+- **Labels for inclusions:** `ST1 (multi-cloud)` and/or `ST2 (framework comparison)`;
+  the bare codes `ST1`/`ST2` are accepted too and merged by code. The full
+  criterion text is never used as a label.
+- **Quality (decided 2026-12-17):** eligibility is decided first. Only for a
+  record that meets the eligibility criteria, the reviewer scores Q1–Q5 (0–2
+  each, rubric in the paper's Table 4) as a Rayyan **note** in the fixed
+  format `QS: Q1=a + Q2=b + Q3=c + Q4=d + Q5=e = total` (e.g. `QS: Q1=2 + Q2=1 + Q3=2 + Q4=1 + Q5=1 = 7`); notes are
+  hidden in blind mode and are parsed and checked from the export. A total
+  below 6/10 means exclusion with reason `low-quality`. The items are scored and
+  summed as one instrument; no single item is an inclusion or exclusion
+  criterion. Disagreements across the threshold are resolved by consensus of
+  R1 and R2.
+- **Title/abstract reasons outside the code list** are mapped when the
+  exports are merged: `technical only` → `technical-only`; `Others` → `other`;
+  `wrong study design` → checked per record and mapped to a protocol code
+  (usually `not-research`). Reasons at title/abstract are reported for
+  information only.
+
 ## Task W — Manuscript (TL drafts, SS reviews)
 
 TL redrafts the manuscript from the v2 outputs, building on SS's earlier draft

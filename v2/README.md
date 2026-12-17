@@ -300,6 +300,29 @@ main review (filter count 697 on 17 Dec): `EBSCO:edsair.doi...........1a24252e98
 (sub-a). **Rule, fixed before any part B result was seen:** for these three, the
 two main-review decisions count; the part B decision is recorded but not used.
 
+**Consolidation rules (TL, 2026-12-17), fixed before unblinding:**
+1. **Decisions:** *maybe* counts as include for every screener. Both include →
+   full text; both exclude → excluded; include vs exclude → conflict. SS's
+   resolved *maybe* decisions stand as recorded above; no other screener's
+   *maybe* decisions are revisited.
+2. **Conflicts:** SS vs TL conflicts are resolved by **consensus** of SS and TL
+   (reason logged), so that TL does not adjudicate his own decisions. SS vs SHK
+   and part B conflicts are **adjudicated by TL** as third reviewer. If SS and
+   TL cannot agree, the record goes to full text. Every resolution is logged
+   in `v2/screening/ta_conflicts_log.csv`
+   (`record_id, decision_1, decision_2, resolution, resolved_by, reason`).
+3. **Agreement:** Cohen's κ and percentage agreement per screener pair
+   (SS–TL, SS–SHK, SS–part B screeners), on records both decided, before any
+   conflict is resolved.
+4. **Sample check:** 40 SS inclusions drawn at random (seed recorded) are
+   checked by TL against the criteria.
+5. **Labels:** exclusion reasons at title/abstract are kept where given but not
+   required (PRISMA 2020 reports only counts at this stage). Stream labels
+   `ST1`/`ST2` are assigned at full text by R1/R2, not added retrospectively.
+6. **Frozen state:** SHK is set to viewer before unblinding; the export taken
+   right after unblinding (date and time recorded here) is the frozen
+   screening state; later changes in Rayyan do not count.
+
 **Input:** `v2/runs/2026-11-30_EBSCO_FINAL/05_screening.ris` (1705 records,
 search date 30 Nov 2026). Each record carries the keyword `split-1` (853
 records) or `split-2` (852 records), assigned at random

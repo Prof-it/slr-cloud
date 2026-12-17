@@ -1,6 +1,6 @@
 # Codebook v2 — Generic Coverage (G) vs. Multi-Cloud Operationalisation (M)
 
-**Status: FROZEN v2.1 (TL, 2026-12-16), for coding; v2.0 frozen 2026-12-15. SS's review comments are incorporated in
+**Status: FROZEN v2.3 (TL, 2026-12-17), for coding; v2.2 2026-12-16; v2.1 2026-12-16; v2.0 frozen 2026-12-15. SS's review comments are incorporated in
 v2.1; any later change is versioned and logged in
 the change log below, and cells already coded are re-checked against it.**
 
@@ -143,6 +143,8 @@ supported only by (1), without literature evidence, are labelled
 3. **Agreement:** computed per scale on the double-coded cells only (frameworks and the random sample; reported separately and pooled). Report Krippendorff's α (ordinal) for G and M separately, percent agreement, and Gwet's AC1. Report κ only alongside AC1, given skewed categories. Aspects use per-code agreement (Jaccard).
 4. **Threshold:** α ≥ 0.667 to proceed. Below that, revise rules once, re-code a fresh sample, and report both rounds.
 5. **Adjudication:** the adjudicator (TL, non-coder) resolves disagreements; each resolution is logged with the rule applied.
+6. **Robustness check (v2.2, extended v2.3):** two current cloud-specific documents (`v2/coding/robustness.csv`), BSI C5:2026 (RF-01; English version, published 7 Apr 2026) and ISO/IEC 27017:2026 (RF-02; published Jul 2026), both before the search cut-off, are coded by both coders on D2–D6 with the same rules. It is **not** a principal framework and does not enter the gap rule (§8). It is reported separately: for each gap, whether RF-01 or RF-02 reaches M3 on that dimension (the gap is then qualified) or not (the gap is confirmed). Calibration remains on its predecessor C5:2020; this overlap is reported as a limitation of the check.
+7. **Framework versions (v2.2):** each framework is coded in the version current at the search cut-off (30 Nov 2026), as listed in `frameworks.csv`. Cells coded on an earlier version are re-checked against the current version before agreement is computed.
 
 ## 10. Change log
 
@@ -154,3 +156,5 @@ supported only by (1), without literature evidence, are labelled
 | **v2.0** | 2026-12-15 | Frozen for calibration and coding. §9.1: joint calibration on 15 Dec on BSI C5 (C2 asynchronously if absent); SS review comments to follow as v2.1 | TL |
 | **v2.1** | 2026-12-16 | From SS's framework-coding notes: §6 PDF page = file position; non-PDF locator (tab / control ID / row); source edition and provenance recorded per normative document; §4.3 R-D4 (supplier controls: allocation G3 / agreement G2 / risk only G1); R-G3a: listed document only, numbered control statement counts as verifiable criterion. Cells already coded are re-checked against v2.1 | TL |
 | v2.1 | 2026-12-16 | Coders: C3 = Wajiha Abbasi (volunteer) is second framework coder with C2; C1 (SHK-A) optional third coder. Principal frameworks coded without joint calibration (written guidance v2.1 instead); reported as deviation | TL |
+| **v2.2** | 2026-12-16 | Version check of all frameworks against the search cut-off: FW-03 updated to CCM v4.1 (released 27 Jan 2026, supersedes v4.0.13); FW-01 edition incl. Amd 1:2024; FW-02 NIST CSWP 29 unchanged. §9.6 robustness check on BSI C5:2026 (RF-01), outside the gap rule; §9.7 version rule | TL |
+| **v2.3** | 2026-12-17 | §9.6: ISO/IEC 27017:2026 (cloud-specific ISO code of practice) added as robustness framework RF-02; FW-01 licensed copy obtained via IU Nautos; FW-03 file version 4.1.1 | TL |

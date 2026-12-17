@@ -290,6 +290,16 @@ of going to full text automatically. TL also checks a random sample of 40
 SS inclusions against the criteria. The rule was changed because of the
 volume, before any pairwise agreement was looked at.
 
+**Maybe decisions (SS, 2026-12-16).** Before unblinding, SS resolved all 26 of
+her *maybe* decisions as include (8) or exclude (18), with blind mode on and
+unchanged criteria. Her include and exclude decisions were not revisited.
+Because Rayyan's *at most 1 decision* filter does not count *maybe*, three
+records exported to part B (700 records, 15 Dec) now have two decisions in the
+main review (filter count 697 on 17 Dec): `EBSCO:edsair.doi...........1a24252e987ec598d83da92c8bbc1e73`
+(sub-b), `EBSCO:edseee.11158524` (sub-c), `EBSCO:edssjb.978.3.032.31130.6.19`
+(sub-a). **Rule, fixed before any part B result was seen:** for these three, the
+two main-review decisions count; the part B decision is recorded but not used.
+
 **Input:** `v2/runs/2026-11-30_EBSCO_FINAL/05_screening.ris` (1705 records,
 search date 30 Nov 2026). Each record carries the keyword `split-1` (853
 records) or `split-2` (852 records), assigned at random

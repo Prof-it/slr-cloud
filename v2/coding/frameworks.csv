@@ -1,4 +1,4 @@
 study_id,label,notes
-FW-01,ISO/IEC 27001:2022,principal framework; licensed copy required; confirm edition
-FW-02,NIST Cybersecurity Framework (CSF) 2.0,principal framework; free; confirm edition
-FW-03,CSA Cloud Controls Matrix (CCM) v4,principal framework; free; confirm version
+FW-01,ISO/IEC 27001:2022,principal framework; edition 3 (2022) incl. Amd 1:2024 (Amd free from ISO); licensed English original via IU Nautos licence (obtained 2026-12-17); current at search cut-off
+FW-02,NIST Cybersecurity Framework (CSF) 2.0,principal framework; NIST CSWP 29 (Feb 2024) doi:10.6028/NIST.CSWP.29; free; current at search cut-off
+FW-03,CSA Cloud Controls Matrix (CCM) v4.1,principal framework; file version 4.1.1 (v4.1 released 2026-01-27; supersedes v4.0.13); free with CSA registration; current at search cut-off

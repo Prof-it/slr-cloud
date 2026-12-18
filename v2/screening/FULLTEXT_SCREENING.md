@@ -22,7 +22,8 @@ review **"Multi-cloud SLR – full text"**.
 ## Steps per record
 
 1. Get the full text (IU library access or open access only) and save a clean,
-   unannotated copy as `<Rayyan ID>.pdf` (3).
+   unannotated copy as `<Rayyan ID>.pdf` (3) in your OneDrive folder
+   shared with TL only, the same folder as the framework files.
 2. **Exclusion criteria first.** If one clearly applies, exclude with that
    reason. No quality scoring is needed.
 3. **Only if you would include:** score Q1–Q5 (0–2 each) with the rubric in

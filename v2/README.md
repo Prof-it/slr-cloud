@@ -76,8 +76,9 @@ sources are included, the double-coded share drops from 30 % to 25 %
 |---|---|---|
 | **Lead (TL)** | Prof. Dr. Tianxiang Lu | First and corresponding author. Owns the protocol and codebook; decides open questions; approves the gold set; runs the searches and the pipeline (Tasks S, P); screens as **S2a** on random half `split-1` and completes SHK's unscreened records (Task T1); reviewer **R2** in Task F; issues coding forms and term counts; **adjudicates** screening and coding disagreements (does not code); full-text disagreements are resolved by consensus with R1 |
 | **Co-author (SS)** | Sahel Sabazadeh | Task G (gold set), Task T1 as screener **S2b** (completed both halves), codebook review, Task F as reviewer **R1**, Task C as coder **C2**, approval of the final manuscript |
-| **SHK-A** | Student assistant A | Task T1 as screener **S1** (until 15 Dec), Task C as coder **C1**: optional third coder from 2027 (v2.1) |
-| **Volunteer (WA)** | Wajiha Abbasi | Task C as coder **C3**: second framework coder from 16 Dec 2026 (v2.1); acknowledgement only |
+| **SHK-A** | Student assistant A | Task T1 as screener **S1** (until 15 Dec), Task C as coder **C1**: third framework coder (calibration, principal frameworks, robustness check), if capacity before 11 Jan 2027 (v2.3) |
+| **Volunteer (WA)** | WA (name in the acknowledgements) | Task C as coder **C3**: second framework coder from 16 Dec 2026 (v2.1); acknowledgement only |
+| **Volunteers (part B)** | DN, LG, NA (names in the acknowledgements) | Task T1 part B screeners (sub-b, sub-c, sub-a); DN and LG also R2 in Task F from 21 Dec 2026; acknowledgement only |
 
 **Coders and adjudication.** WA (C3) and SS (C2) code independently and
 blind to each other (SHK-A as C1 optionally as a third coder); coding files go
@@ -495,9 +496,25 @@ non-owners). Decisions are made in the Screening tab of this separate review;
 the export maps each Rayyan ID to its `record_id`. Only IU members screen in
 this review.
 
+**R2 split (TL, 2026-12-21).** To free TL's capacity, R2 for `ft-batch-1` is
+taken over by two volunteers (IU members): the 180 records with a correct PDF
+are split at random (seed 20261221) into 90 for DN and 90 for LG, in portions of 20 (`portion-1` … `portion-5`; assignment in
+`ft_R2_split_2026-12-21.csv`, local). Each screens alone in their own Rayyan
+review, imported without any earlier decision, with the PDFs named by the
+Rayyan ID of the main full-text review. After `portion-1`, TL compares their
+decisions with R1 before they continue. TL remains R2 for the other four
+records: three not retrieved by R1 (`edsbas.4B1FB5F6`, `edsoai.on1526498651`,
+`edsoai.on1610818358`) and one with a wrong PDF (`edsbas.18431EC4`, file
+`824433340.pdf` is a different paper by the same author; R1 re-screens it once
+the correct PDF is found). Eleven PDFs are whole proceedings volumes; the
+chapter is located by its title. R1–R2 disagreements are resolved by consensus
+of R1 and the respective R2, with TL deciding where they cannot agree.
+
 - **Exclusion reasons (full text):** `not-multicloud`, `no-governance`,
   `technical-only`, `not-research`, `not-peer-reviewed`, `not-retrieved`,
-  `duplicate-report` (same study as another included record), `low-quality`
+  `duplicate-report` (same study as another included record), `out-of-period`
+  (publication year on the full text before 2020, e.g. BASE harvest-year errors,
+  known issue #18; added 2026-12-20), `low-quality`
   (quality total below 6/10, see below), `other` (with a note). Rayyan's default reasons are not used.
 - **Labels for inclusions:** `ST1 (multi-cloud)` and/or `ST2 (framework comparison)`;
   the bare codes `ST1`/`ST2` are accepted too and merged by code. The full

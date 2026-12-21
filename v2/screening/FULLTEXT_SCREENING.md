@@ -35,7 +35,10 @@ review **"Multi-cloud SLR – full text"**.
 
 4. Total **≥ 6**: include, with label `ST1` and/or `ST2`.
    Total **< 6**: exclude with reason `low-quality`.
-5. No full text available: `not-retrieved`. Same study as another record:
+5. **Check the publication year on the PDF.** Repository metadata can show the
+   harvest year instead (known issue #18). Published before 2020: exclude with
+   `out-of-period` and note the year.
+6. No full text available: `not-retrieved`. Same study as another record:
    `duplicate-report`, and name the other record in a note.
 
 ## Codes
@@ -43,7 +46,7 @@ review **"Multi-cloud SLR – full text"**.
 | Inclusion (labels) | Exclusion (reasons) |
 |---|---|
 | `ST1 (multi-cloud)` or `ST1` | `not-multicloud`, `no-governance`, `technical-only`, `not-research`, `not-peer-reviewed` |
-| `ST2 (framework comparison)` or `ST2` | `low-quality`, `not-retrieved`, `duplicate-report`, `other` (with note) |
+| `ST2 (framework comparison)` or `ST2` | `out-of-period`, `low-quality`, `not-retrieved`, `duplicate-report`, `other` (with note) |
 
 Rayyan's default reasons are not used. Both label spellings are merged automatically by their code (`ST1`, `ST2`).
 

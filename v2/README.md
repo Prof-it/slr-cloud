@@ -78,7 +78,7 @@ sources are included, the double-coded share drops from 30 % to 25 %
 | **Co-author (SS)** | Sahel Sabazadeh | Task G (gold set), Task T1 as screener **S2b** (completed both halves), codebook review, Task F as reviewer **R1**, Task C as coder **C2**, approval of the final manuscript |
 | **SHK-A** | Student assistant A | Task T1 as screener **S1** (until 15 Dec), Task C as coder **C1**: third framework coder (calibration, principal frameworks, robustness check), if capacity before 11 Jan 2027 (v2.3) |
 | **Volunteer (WA)** | WA (name in the acknowledgements) | Task C as coder **C3**: second framework coder from 16 Dec 2026 (v2.1); acknowledgement only |
-| **Volunteers (part B)** | DN, LG, NA (names in the acknowledgements) | Task T1 part B screeners (sub-b, sub-c, sub-a); DN and LG also R2 in Task F from 21 Dec 2026; acknowledgement only |
+| **Volunteers (part B)** | DN, LG, NA (names in the acknowledgements) | Task T1 part B screeners (sub-b, sub-c, sub-a); DN and LG also R2 in Task F from 21 Dec 2026; NA also Task C as coder **C4** (calibration, principal frameworks, robustness check) from 22 Dec 2026; acknowledgement only |
 
 **Coders and adjudication.** WA (C3) and SS (C2) code independently and
 blind to each other (SHK-A as C1 optionally as a third coder); coding files go

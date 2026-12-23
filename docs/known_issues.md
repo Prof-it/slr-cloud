@@ -135,3 +135,20 @@ resources in cloud computing, but the abstract describes a railway train-control
 at title/abstract (reason `other`: incoherent record, no multi-cloud governance
 content either way). Not checked whether the mismatch is in the article itself
 or only in the BASE metadata.
+
+## 21. Metadata errors reach screening unchecked (lesson for later runs, 2026-12-23)
+
+A Crossref check of the 184 full-text records of batch 1
+(`v2/pipeline/verify_metadata.py`, run 2026-12-23) found no retractions, but:
+25 records whose only DOI is a Zenodo deposit (`10.5281`, peer review not
+guaranteed); one SSRN preprint that passed `F-PREPRINT-DOI` because the record
+had no DOI; two records with a wrong year (BASE harvest year, issue #18; one
+published 2015); one full text not in English although the metadata were. All
+of these could have been flagged before title/abstract screening.
+In this run they are handled at full text (guide steps 2–3: source and year
+check) and in the conflict resolution. **For later runs:** run
+`verify_metadata.py` before the export to Rayyan; write its findings into the
+RIS as keywords (`flag-zenodo`, `flag-preprint`, `flag-year`, `flag-no-doi`)
+so screeners see them; add preprint DOIs found by the title search to the
+filter input. Zenodo is flagged, not filtered, because it also hosts copies of
+peer-reviewed articles.

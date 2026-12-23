@@ -24,22 +24,26 @@ review **"Multi-cloud SLR – full text"**.
 1. Get the full text (IU library access or open access only) and save a clean,
    unannotated copy as `<Rayyan ID>.pdf` (3) in your OneDrive folder
    shared with TL only, the same folder as the framework files.
-2. **Exclusion criteria first.** If one clearly applies, exclude with that
-   reason. No quality scoring is needed.
-3. **Only if you would include:** score Q1–Q5 (0–2 each) with the rubric in
+   No full text available: exclude with `not-retrieved`.
+2. **Check where the full text comes from.** If you only find a repository
+   copy (Zenodo, SSRN, arXiv, ResearchGate, a university repository), check
+   whether the work was published in a peer-reviewed journal or conference.
+   If not: `not-peer-reviewed`. If yes, screen the published version.
+3. **Check the publication year on the PDF.** Repository metadata can show the
+   harvest year instead (known issue #18). Published before 2020: exclude with
+   `out-of-period` and note the year.
+4. **Exclusion criteria.** If one clearly applies, exclude with that reason.
+   Same study as another record: `duplicate-report`, and name the other
+   record in a note. No quality scoring is needed for any exclusion.
+5. **Only if you would include:** score Q1–Q5 (0–2 each) with the rubric in
    the side bar and add a note in exactly this format:
 
    ```
    QS: Q1=2 + Q2=1 + Q3=2 + Q4=1 + Q5=1 = 7
    ```
 
-4. Total **≥ 6**: include, with label `ST1` and/or `ST2`.
+6. Total **≥ 6**: include, with label `ST1` and/or `ST2`.
    Total **< 6**: exclude with reason `low-quality`.
-5. **Check the publication year on the PDF.** Repository metadata can show the
-   harvest year instead (known issue #18). Published before 2020: exclude with
-   `out-of-period` and note the year.
-6. No full text available: `not-retrieved`. Same study as another record:
-   `duplicate-report`, and name the other record in a note.
 
 ## Codes
 

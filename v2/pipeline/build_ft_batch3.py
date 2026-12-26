@@ -20,6 +20,7 @@ ap.add_argument('--dedup', required=True)
 ap.add_argument('--check', required=True, help='ta_conflicts_metadata_check.csv')
 ap.add_argument('--ta-dir', required=True, help='ta_consolidation (for the source-type audit)')
 ap.add_argument('--snowball', required=True, help='snowball output folder')
+ap.add_argument('--cs-zip', help='Rayyan export of the citation-search T/A review (SS, TL)')
 ap.add_argument('--out', required=True)
 ap.add_argument('--log', required=True)
 args = ap.parse_args()
@@ -210,6 +211,54 @@ for c in csv.DictReader(open(os.path.join(args.snowball, 'snowball_candidates.cs
                 'tl_labels': '', 'tl_exclusion_reasons': ''})
     stats['TY ' + ty] += 1
     stats['part: citation-search'] += 1
+
+# ---------------------------------------------------------------- citation search, T/A screened
+# 62 references with a Facet A term but no Facet B term, screened at T/A by SS and TL
+# (protocol 9.3). Both include -> full text. Conflicts were resolved by consensus
+# (TL agreed with SS's exclusions; SS's three inclusions are settled in writing and,
+# if she keeps them, go to full text by rule 2 and are added then).
+if args.cs_zip:
+    zc = zipfile.ZipFile(args.cs_zip)
+    cs_art = list(csv.DictReader(io.TextIOWrapper(zc.open('articles.csv'), encoding='utf-8')))
+    cs_log = sorted(csv.DictReader(io.TextIOWrapper(zc.open('customizations_log.csv'), encoding='utf-8')),
+                    key=lambda x: x['created_at'])
+    st = collections.defaultdict(lambda: collections.defaultdict(dict))
+    for x in cs_log:
+        u = 'SS' if 'sahel' in x['user_email'] else 'TL'
+        st[x['article_id']][u][x['key']] = x['value']
+    refs = {r['openalex_id']: r for r in csv.DictReader(open(os.path.join(args.snowball, 'snowball_references.csv'), encoding='utf-8'))}
+    for a in cs_art:
+        k = a['key'].replace('rayyan-', '')
+        d = {u: st[k].get(u, {}) for u in ('SS', 'TL')}
+        inc = {u: d[u].get('included') in ('1', '0') for u in d}
+        labels = sorted({l.strip('"') for u in d for l, v in d[u].items()
+                         if l.startswith('"') and not l.startswith('"__EXR__') and v == '1'})
+        rid = re.search(r'record_id: (\S+)', a['notes']).group(1)
+        if not (inc['SS'] and inc['TL']):
+            log.append({'record_id': rid, 'rayyan_id': k, 'conflict_type': 'citation-search-ta',
+                        'tl_decision': 'Included' if inc['TL'] else 'Excluded',
+                        'resolution': 'excluded' if not (inc['SS'] or inc['TL']) else 'consensus-pending-or-excluded',
+                        'reason': 'citation-search T/A, SS ' + ('I' if inc['SS'] else 'E') + ' / TL ' + ('I' if inc['TL'] else 'E'),
+                        'tl_labels': ';'.join(labels), 'tl_exclusion_reasons': ''})
+            continue
+        r = refs.get(rid.replace('OPENALEX:', ''), {})
+        ty = OA_TY.get(r.get('type', ''), 'GEN')
+        sf = source_flags(ty, r.get('venue', ''))
+        body = a['abstract'].split('---- ', 1)[-1]
+        hdr = ('[ft-batch-3 | citation search, screened at title/abstract by SS and TL: both include] '
+               'T/A labels: ' + (', '.join(labels) or 'none') + '.')
+        if not body.strip(): hdr += ' [No abstract in OpenAlex: decide from the full text.]'
+        if sf: hdr += ' [SOURCE TYPE: ' + HINT[sf[0]] + ']'
+        kws = ['ft-batch-3', 'citation-search-ta'] + ['TA-' + l.split(' ')[0] for l in labels] + sf
+        out.append(ris_record(ty, a['title'], a['authors'] or r.get('authors', ''),
+            [('PY', a['year']), ('JO', a['journal'] or r.get('venue', '')), ('DO', a['doi'] or r.get('doi', '')),
+             ('UR', 'https://openalex.org/' + rid.replace('OPENALEX:', ''))],
+            f'{hdr} ---- {body}', kws, rid))
+        log.append({'record_id': rid, 'rayyan_id': k, 'conflict_type': 'citation-search-ta', 'tl_decision': 'Included',
+                    'resolution': 'fulltext', 'reason': 'citation-search T/A, both include',
+                    'tl_labels': ';'.join(labels), 'tl_exclusion_reasons': ''})
+        stats['TY ' + ty] += 1
+        stats['part: citation-search-ta'] += 1
 
 # ---------------------------------------------------------------- source-type audit
 SRC_REASON = re.compile(r'peer|research|publication', re.I)

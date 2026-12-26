@@ -39,8 +39,12 @@ that review other papers.
   responsibility between provider(s) and customer (D4), checking risk posture
   or security status (D5), establishing identity and trust (D6). Conceptual
   work and implementations count alike. Naming providers is not required:
-  multi-cloud as the subject counts, conceptual work included. Hybrid cloud (one cloud plus
-  on-premises) alone is not ST1.
+  multi-cloud as the subject counts, conceptual work included. Hybrid is not multi-cloud: count independent cloud providers,
+  not places. One public cloud plus on-premises, a provider's private plus
+  public cloud, or several regions or accounts of one provider are not ST1;
+  on-premises plus two or more providers (hybrid multi-cloud) counts. If the
+  title says "hybrid" but the body governs across two providers, the content
+  decides.
 - **ST2 – framework comparison in a cloud context:** the paper itself
   compares two or more **security** governance frameworks or standards (e.g.
   ISO/IEC 27001, NIST CSF, CSA CCM, BSI C5) in a cloud context, with a named

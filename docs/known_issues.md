@@ -165,7 +165,7 @@ rates. T/A rules stay frozen; the fixes apply from full text on (protocol
 
 ## 22. ST2 exception missing from the written exclusion list (guidance, fixed 2026-12-26)
 
-The onboarding slides state that `not-multicloud` means "single provider
+The guidance slides state that `not-multicloud` means "single provider
 **and** no framework comparison" and that a framework comparison must not be
 excluded for being single-cloud. The README criteria and the full-text guide
 list `not-multicloud` ("single cloud only") without that exception. Of the

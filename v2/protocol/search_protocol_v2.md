@@ -173,7 +173,7 @@ boundary moved (known issue #33).
 ### 9.1 Research questions
 
 The criteria below are derived from these questions (communicated to the team
-in the onboarding slides; v1 wording in the ETECOM 2026 paper).
+in the guidance slides; v1 wording in the ETECOM 2026 paper).
 
 - **RQ:** To what extent do established cloud security governance frameworks
   provide multi-cloud operationalisation of their generic governance

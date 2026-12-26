@@ -171,9 +171,11 @@ excluded for being single-cloud. The README criteria and the full-text guide
 list `not-multicloud` ("single cloud only") without that exception. Of the
 records TL included as ST2, 17 had been excluded as `not-multicloud`, 15 of
 them by three part B screeners. **Root cause:** inconsistent documentation plus
-a briefing point not applied. **Fix:** reason renamed to
-`single-provider-and-no-framework-comparison`; inclusion rule states that ST1
-**or** ST2 suffices.
+a briefing point not applied. **Fix:** reason replaced by
+`not-multicloud-and-no-framework-comparison` (one provider, or cloud in
+general) and `not-about-cloud` (no cloud context); inclusion rule states that
+ST1 **or** ST2 suffices, and that multi-cloud as the subject counts without
+named providers.
 
 ## 23. Governance versus protection undefined for implementation papers (guidance, fixed 2026-12-26)
 

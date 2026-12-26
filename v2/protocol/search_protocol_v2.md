@@ -203,7 +203,8 @@ coding (SRQ2); reviews position the study and serve as a completeness check.
   performance is not a governance function. The test is the same for D2–D6.
 - **P2 Streams:** included if **ST1 or ST2** applies; one suffices. ST1:
   at least two independent providers in substance (codebook S ≥ S2; hybrid
-  alone is S1). ST2: the paper compares security frameworks or standards itself
+  alone is S1); naming providers is not required, multi-cloud as the subject
+  counts, conceptual work included. ST2: the paper compares security frameworks or standards itself
   in a cloud context; multi-cloud not required. ST2 still requires a cloud
   context (GS-04 decision, §4.1).
 - **P3 Security governance:** "governance" alone is too vague. Cost, FinOps,

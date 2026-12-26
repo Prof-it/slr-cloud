@@ -38,7 +38,8 @@ that review other papers.
   deciding and overseeing (D2), defining or enforcing rules (D3), allocating
   responsibility between provider(s) and customer (D4), checking risk posture
   or security status (D5), establishing identity and trust (D6). Conceptual
-  work and implementations count alike. Hybrid cloud (one cloud plus
+  work and implementations count alike. Naming providers is not required:
+  multi-cloud as the subject counts, conceptual work included. Hybrid cloud (one cloud plus
   on-premises) alone is not ST1.
 - **ST2 – framework comparison in a cloud context:** the paper itself
   compares two or more **security** governance frameworks or standards (e.g.
@@ -101,9 +102,10 @@ note, e.g. `term search: 3 hits, none codable`).
    `published-outside-2020-to-cutoff` where needed. Screen the record on its
    content as usual.
 4. **ST1, ST2 or REVIEW?** Neither ST1 nor ST2 applies:
-   `single-provider-and-no-framework-comparison` (if the paper is about one
-   provider) or the matching 2×2 code (if the topic is not security
-   governance). Same study as another record: `same-study-as-another-record`,
+   `not-about-cloud` (no cloud context at all), or
+   `not-multicloud-and-no-framework-comparison` (one provider, or cloud in
+   general without multi-cloud), or the matching 2×2 code (if the topic is
+   not security governance). Same study as another record: `same-study-as-another-record`,
    naming the other record in the note.
 5. **Codable passage** (ST1) or comparison result (ST2) found? If not:
    `no-codable-evidence`, with the term-search note.
@@ -145,7 +147,8 @@ it quickly. R1 does not annotate: R2 must see a clean copy.
 | `thesis-not-peer-reviewed` | bachelor, master or doctoral thesis |
 | `news-tutorial-or-product-text` | not research: news, tutorial, product or vendor text |
 | `published-outside-2020-to-cutoff` | set by TL at consolidation (automatic year check), not by screeners |
-| `single-provider-and-no-framework-comparison` | neither ST1 (two or more providers) nor ST2 (framework comparison) |
+| `not-about-cloud` | no cloud context at all, so neither ST1 nor ST2 |
+| `not-multicloud-and-no-framework-comparison` | one provider, or cloud in general without multi-cloud, and no framework comparison |
 | `security-protection-mechanism-only` | security, but only a protection mechanism, no governance function |
 | `governance-but-not-security` | governance, but not security governance (cost, FinOps, generic IT governance) |
 | `neither-security-nor-governance` | neither (e.g. scheduling, performance, migration) |

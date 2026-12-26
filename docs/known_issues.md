@@ -152,3 +152,164 @@ RIS as keywords (`flag-zenodo`, `flag-preprint`, `flag-year`, `flag-no-doi`)
 so screeners see them; add preprint DOIs found by the title search to the
 filter input. Zenodo is flagged, not filtered, because it also hosts copies of
 peer-reviewed articles.
+
+## Title/abstract screening and adjudication (v2, analysis of 2026-12-26)
+
+Source: TL's adjudication of 307 T/A conflicts (export 2026-12-26_01-14-19;
+resolution log `ta_adjudication_TL_resolution.csv`, local). Screeners are not
+named here; the key is kept locally by TL. **Limits:** only conflicts are
+visible (records on which two screeners agreed are not), and TL's decision is
+the reference, not a ground truth. The figures below are patterns, not error
+rates. T/A rules stay frozen; the fixes apply from full text on (protocol
+§9, amendment A1).
+
+## 22. ST2 exception missing from the written exclusion list (guidance, fixed 2026-12-26)
+
+The onboarding slides state that `not-multicloud` means "single provider
+**and** no framework comparison" and that a framework comparison must not be
+excluded for being single-cloud. The README criteria and the full-text guide
+list `not-multicloud` ("single cloud only") without that exception. Of the
+records TL included as ST2, 17 had been excluded as `not-multicloud`, 15 of
+them by three part B screeners. **Root cause:** inconsistent documentation plus
+a briefing point not applied. **Fix:** reason renamed to
+`single-provider-and-no-framework-comparison`; inclusion rule states that ST1
+**or** ST2 suffices.
+
+## 23. Governance versus protection undefined for implementation papers (guidance, fixed 2026-12-26)
+
+Of the records TL included as ST1, 37 had been excluded as `no-governance`
+and/or `technical-only`, mostly by two part B screeners: papers that implement
+monitoring, policy enforcement or identity federation across providers. The
+criteria list these topics as governance, while `technical-only` ("purely
+technical contribution without a governance element") does not say where an
+implemented mechanism stops being governance. TL's adjudication advice was not
+consistent on such records either. **Fix:** one function test for all five
+topics (governance function across providers vs. protection mechanism judged
+on performance), the 2×2 rule security × governance, and the codes
+`security-protection-mechanism-only`, `governance-but-not-security`,
+`neither-security-nor-governance`; the same boundary is written into codebook
+v2.4 §3 so that protection content of included papers is not coded.
+
+## 24. "Governance" without "security"; ad hoc codes (guidance, fixed 2026-12-26)
+
+The inclusion criterion says *security* governance; the exclusion code was
+only `no-governance`. TL used an ad hoc code `no-security-governance` 21 times
+(cost, FinOps and generic IT governance papers) and `wrong publication type`
+once. **Fix:** `governance-but-not-security` as an official code; the ad hoc
+codes are mapped at consolidation. *Addendum 2026-12-26 (full-text export
+of batches 1–2):* ad hoc codes also appear at full text ("not-downloadable",
+"wrong publication type", by TL) and R1 gave two reasons at once on 22
+exclusions. Rayyan cannot rename reasons. **Fix:** from batch 2 R2 and batch 3 on,
+each screening round runs in a new Rayyan review that contains only the new
+codes; decisions made with the old codes are mapped automatically at
+consolidation, without any action by the screeners. **Lesson:** set up each
+review with the official codes only, so that nothing else can be chosen.
+
+## 25. Source-type criterion not applied ("if in doubt" read too broadly)
+
+One screener included 23 records that TL excluded as `not-peer-reviewed`,
+almost all trade press and press releases. The criterion is stated clearly;
+"if in doubt, include" was applied to the source type, where it was meant for
+the content. **Fix:** briefing; codes `news-tutorial-or-product-text` and
+`preprint-no-peer-reviewed-version-found`; RIS flags
+`flag-news-or-trade-item-check-if-research` etc.
+
+## 26. Multi-cloud condition not applied (keyword matching on a topic)
+
+Two screeners included many records that TL excluded as `not-multicloud` (31
+and 33): generic cloud papers, or papers on one governance topic (e.g.
+federated identity management) where multi-cloud appears only in the
+motivation. **Fix:** briefing ("multi-cloud in the motivation only is not
+ST1"); labels `ST1-D2` … `ST1-D6` force the reviewer to name the topic *and*
+the cross-provider content.
+
+## 27. Rayyan default reasons used at title/abstract
+
+One screener used Rayyan's default reason "wrong study design" (11 records
+that TL included). The T/A instructions did not say that default reasons are
+not used; only the full-text guide did. Mapped at consolidation
+(README rule 6).
+
+## 28. Abbreviated reason codes are ambiguous without their definition (root cause of #22–#26)
+
+Screeners see the code, not its definition. `technical-only`,
+`no-governance` and `not-multicloud` each allow a reading that contradicts the
+criteria. **Fix (full text, for every decision from 2026-12-26 on):** self-explanatory codes and labels
+(full-text guide, "Codes"); old codes are mapped automatically. Old
+`technical-only` and `no-governance` decisions do not map one-to-one, because
+the boundary moved; see #33.
+
+## 29. Broad *maybe* by TL inflates SS–TL disagreement
+
+In the 72 open SS–TL records, 34 were TL's *maybe* against SS's exclude; 41
+of the 72 ended as consensus exclusions. This lowers SS–TL κ without being a
+guidance error. Reported with the agreement statistics.
+
+## 30. Full-text reason "Others / not found" (batch 2)
+
+R1 excluded 13 batch-2 records with "Others" and the note "not found" instead
+of `not-retrieved`. Mapped at consolidation. A check of the 13 (2026-12-26)
+found two open-access articles (MDPI *Electronics*, *Scientific Reports*) and
+six Springer titles available through the IU library; one was a Zenodo-only
+deposit (a preprint, not "not found") and two were trade-magazine items. The
+eight obtainable records are retrieved and screened again by R1. **Fix:** the
+full-text guide now defines the minimum retrieval effort before
+`full-text-not-obtainable`: DOI link, publisher page, IU library, Google
+Scholar, and interlibrary loan via TL.
+
+## 31. Protocol v2 did not state the research questions
+
+The criteria were not traceable to the RQ, which made #23 and #24 hard to
+decide consistently. **Fix:** protocol amendment A1 states RQ and SRQ1–SRQ4
+and links each criterion to them.
+
+## 32. Literature reviews and books treated like primary studies
+
+Reviews (which compare other papers) and studies that compare framework
+documents themselves were both labelled ST2, and reviews would have entered
+the gap rule as independent studies, counting the same evidence twice.
+Separately, Crossref types many peer-reviewed conference papers as
+`book-chapter` (LNCS, LNNS, CCIS …), so "book" alone is not a reason to
+exclude. **Fix:** label `REVIEW` (mini record, no G/M cells, not counted by the
+gap rule; codebook v2.4); rule P8 for books, chapters, theses and whole
+proceedings volumes; source-type flags in the RIS; an audit of the 13 agreed
+T/A exclusions with a source-type reason and a book/chapter/conference type,
+re-assessed in `ft-batch-3` (`audit-source-type`).
+
+## 33. Full-text decisions taken before the new boundary
+
+Batch 1 (R1 and the first R2 portions) and batch 2 (R1) were screened with the
+old codes; R1 excluded 91 records with `technical-only`, `no-governance` or
+`not-multicloud`. Every record gets an independent R2 decision, and R2
+decides under the new rules from 2026-12-26 on; a false exclusion by one
+reviewer therefore surfaces as a conflict and goes to consensus. **Re-checked
+(decision TL, 2026-12-26):** only records that R1 *and* R2 both excluded with
+one of these three old codes, i.e. R2 decisions taken before the update;
+TL re-checks them as adjudicator during consolidation, so the screeners have
+no extra work. A blanket re-check of all 91 R1 exclusions was dropped as
+redundant. Lesson: fix the
+code definitions against the RQ before the first screening round, and test
+them on cases at calibration.
+
+## 34. Recall of the database search against review reference lists (finding, 2026-12-26)
+
+`v2/pipeline/snowball_reviews.py` fetched the reference lists of 55 reviews
+that at least one T/A screener had judged in scope (54 resolved in OpenAlex,
+1,817 unique references). After the pipeline rules (period, language, type,
+retraction) and the executed search strings applied to title and abstract, 63
+references matched; 36 of them were already in the corpus (0.57). By
+publisher (descriptive, post hoc grouping by DOI prefix: IEEE, Springer,
+Elsevier, ACM, MDPI, Wiley, Taylor & Francis, Hindawi, Frontiers, BMC,
+SciTePress), 28 of 30 were in the corpus (0.93); the two misses are SciTePress
+conference papers. The other 25 are mostly in low-tier open-access journals
+that EBSCO does not index. All 27 misses go to full text as `citation-search`
+(PRISMA: identification via other methods). A random sample of 50 of the 861
+references that did not match the strings was checked by TL for relevance
+(seed 20261226): three were first marked relevant, none remained relevant
+under the full-text rules (P1–P3), i.e. 0/50 (95 % CI 0–7 %). Of the 861,
+62 contain a multi-cloud term but none of the governance terms of facet B,
+which is where the string is weakest; these 62 are screened completely at
+title/abstract by SS and TL (`ta_citation_search_rayyan.ris`,
+`v2/pipeline/build_ta_citation_search.py`), and their inclusions go to full
+text. The remaining 799 references contain no multi-cloud term and are not
+screened; the sample result is reported as a limitation.

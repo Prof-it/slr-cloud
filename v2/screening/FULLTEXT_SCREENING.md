@@ -1,58 +1,193 @@
-# Full-text screening in Rayyan (R1 = SS, R2 = TL)
+# Full-text screening in Rayyan (R1 = SS, R2 = second reviewer)
 
-Rules: `v2/README.md`, Task F. This page shows how to apply them in the Rayyan
-review **"Multi-cloud SLR – full text"**.
+Rules: `v2/README.md`, Task F, and protocol amendment A1
+(`v2/protocol/search_protocol_v2.md` §9). This page shows how to apply them in
+the full-text reviews in Rayyan: **"Multi-cloud SLR – full text"** (batches 1
+and 2, R1), the R2 reviews of each second reviewer, and the review for
+`ft-batch-3` (from 2026-12-26 each new round has its own review with the new
+codes only). **From 26 December 2026 on, for every remaining
+and new decision, only the codes and labels below are used.** Decisions
+already made with the old codes stay as they are and are mapped automatically.
 
 ![Rayyan full-text review, annotated](img/rayyan_fulltext_annotated.png)
 
-*Screenshot from 17 Dec 2026; abstract blurred.*
+*Screenshot from 17 Dec 2026; abstract blurred. The label and reason names in
+the screenshot are the old ones.*
 
 | # | Where | What to do |
 |---|---|---|
 | 1 | **Screening** tab | Screen here. This review contains only full-text records, so its Screening tab *is* the full-text stage. Do not use the "Full text screening" tab. |
 | 2 | **Blind Mode** | Must be **on** until R1 and R2 have both finished. Only the owner (TL) can switch it. |
 | 3 | **Rayyan ID** | File name of the PDF: `<Rayyan ID>.pdf` (e.g. `824433319.pdf`), saved in R1's OneDrive folder, shared with TL only. |
-| 4 | **Screening criteria** (side bar) | All criteria, the quality rubric (Q1–Q5) and the note format. Rayyan numbers the items itself (I1, I2, …); each item starts with its code, e.g. `ST1 (multi-cloud)` or `Q1: …`. **Copy** copies the whole item; never paste the full item text as a label or reason. Labels: `ST1 (multi-cloud)` / `ST2 (framework comparison)` or just `ST1` / `ST2`; reasons: the code only (e.g. `not-multicloud`). |
+| 4 | **Screening criteria** (side bar) | All criteria, the quality rubric (Q1–Q5) and the note format. Rayyan numbers the items itself (I1, I2, …). **Copy** copies the whole item; never paste the full item text as a label or reason. |
 | 5 | **Include / Maybe / Exclude** | Final decision is include or exclude. *Maybe* is only a temporary marker. |
-| 6 | **Reason / Label** | Exclusion: one reason code. Inclusion: label `ST1` and/or `ST2`. If blind mode hides the prepared reasons or labels, create them yourself with exactly the same spelling. |
-| 7 | **Add note** | Inclusion: the quality score (format below). Exclusion: copy the matching exclusion criterion from the side bar into the note; for `duplicate-report` and `other`, add a short explanation. |
-| 8 | **Analyze** | Do not use. |
-| 9 | **Ratings**, **Use with AI tools** | Do not use. The owner has switched *Use with AI tools* off for every criterion; AI-assisted screening is not part of the protocol. |
+| 6 | **Reason / Label** | Exclusion: exactly one reason (table below). Inclusion: **at least one label**, more if they apply. If blind mode hides the prepared reasons or labels, create them yourself with exactly the same spelling. |
+| 7 | **Add note** | Inclusion: the quality score (format below). Exclusion: a short note where the reason asks for it. |
+| 8 | **Keywords and abstract header** | Each record carries hints: `flag-…` keywords and a header in square brackets before the abstract (T/A history, metadata check, source type). Read them first; they say what to check, not what to decide. |
+| 9 | **Analyze**, **Ratings**, **Use with AI tools** | Do not use. AI-assisted screening is not part of the protocol. |
+
+## What you decide
+
+A paper is included if **ST1 or ST2** applies (one is enough) and it passes
+the source, period and quality checks. `REVIEW` replaces ST1/ST2 for papers
+that review other papers.
+
+- **ST1 – cross-provider security governance:** at least two independent
+  cloud providers *in substance* (not only in the introduction or
+  motivation), and at least one **security governance function** across them:
+  deciding and overseeing (D2), defining or enforcing rules (D3), allocating
+  responsibility between provider(s) and customer (D4), checking risk posture
+  or security status (D5), establishing identity and trust (D6). Conceptual
+  work and implementations count alike. Hybrid cloud (one cloud plus
+  on-premises) alone is not ST1.
+- **ST2 – framework comparison in a cloud context:** the paper itself
+  compares two or more **security** governance frameworks or standards (e.g.
+  ISO/IEC 27001, NIST CSF, CSA CCM, BSI C5) in a cloud context, with a named
+  criterion and a result per framework. Multi-cloud is **not** required.
+- **REVIEW – secondary study:** a literature review, survey or mapping study
+  whose topic falls under ST1 or ST2. If the paper compares *framework
+  documents* itself, it is ST2; if it compares or summarises *other papers*, it
+  is `REVIEW`.
+
+**The 2×2 test for every topic.** Only one quadrant is in scope:
+
+| | Governance function (decide, assign, enforce, check, identify) | No governance function |
+|---|---|---|
+| **Security** | in scope | `security-protection-mechanism-only` |
+| **No security** | `governance-but-not-security` | `neither-security-nor-governance` |
+
+A protection mechanism (an encryption scheme, an intrusion detector, an
+access-control algorithm) judged on performance figures is not a governance
+function, even across several clouds. AI or ML in the title changes nothing in
+this test.
+
+**One passage is enough to include; the coder later codes all of them.** For
+ST1 you need at least one passage that states a cross-provider security
+governance *problem*, *requirement* or *implementation*, belongs to one of the
+five topics, and is specific enough to quote with a page number. Motivation
+sentences ("multi-cloud is complex"), generic claims and performance figures
+alone are not such a passage. If you find none, exclude with
+`no-codable-evidence`, after a quick search of the PDF for: multi-cloud,
+multicloud, cross-cloud, inter-cloud, federat, CSPs (write the hit count in the
+note, e.g. `term search: 3 hits, none codable`).
 
 ## Steps per record
 
-1. Get the full text (IU library access or open access only) and save a clean,
-   unannotated copy as `<Rayyan ID>.pdf` (3) in your OneDrive folder
-   shared with TL only, the same folder as the framework files.
-   No full text available: exclude with `not-retrieved`.
-2. **Check where the full text comes from.** If you only find a repository
-   copy (Zenodo, SSRN, arXiv, ResearchGate, a university repository), check
-   whether the work was published in a peer-reviewed journal or conference.
-   If not: `not-peer-reviewed`. If yes, screen the published version.
+1. **Get the full text** (IU library access or open access only) and save a
+   clean copy as `<Rayyan ID>.pdf` (3) in your OneDrive folder shared with TL
+   only. Before `full-text-not-obtainable`, try in this order: the DOI link,
+   the publisher's page (many articles are open access), the IU library, and
+   Google Scholar; note what you tried. TL then tries interlibrary loan
+   before the decision is final. A Zenodo-only or preprint copy is not
+   "not obtainable" but `preprint-no-peer-reviewed-version-found` (step 2).
+2. **Check the source.**
+   - Repository copy only (Zenodo, SSRN, arXiv, ResearchGate, a university
+     repository): look for a peer-reviewed journal or conference version and
+     screen that one. None: `preprint-no-peer-reviewed-version-found`.
+   - Conference paper in a book series (Lecture Notes …, CCIS, AISC, LNNS,
+     IFIP, Springer Proceedings): a conference paper, eligible.
+   - Book or chapter outside such a series: eligible only if the publisher or
+     the volume documents peer review; otherwise
+     `book-or-chapter-without-peer-review`. Practitioner books (Packt, Apress,
+     O'Reilly, "[electronic resource]") are excluded this way.
+   - Thesis: `thesis-not-peer-reviewed`; mention a published paper from it in
+     the note if you find one.
+   - News, tutorial, product text, white paper: `news-tutorial-or-product-text`.
+   - Whole proceedings volume instead of one paper:
+     `other-explain-in-note` with the note "whole volume, not a single study".
 3. **Check the publication year on the PDF.** Repository metadata can show the
-   harvest year instead (known issue #18). Published before 2020: exclude with
-   `out-of-period` and note the year.
-4. **Exclusion criteria.** If one clearly applies, exclude with that reason.
-   Same study as another record: `duplicate-report`, and name the other
-   record in a note. No quality scoring is needed for any exclusion.
-5. **Only if you would include:** score Q1–Q5 (0–2 each) with the rubric in
+   harvest year instead (known issue #18). Outside 1 Jan 2020 – 30 Nov 2026:
+   `published-outside-2020-to-cutoff`, with the year in the note.
+4. **ST1, ST2 or REVIEW?** Neither ST1 nor ST2 applies:
+   `single-provider-and-no-framework-comparison` (if the paper is about one
+   provider) or the matching 2×2 code (if the topic is not security
+   governance). Same study as another record: `same-study-as-another-record`,
+   naming the other record in the note.
+5. **Codable passage** (ST1) or comparison result (ST2) found? If not:
+   `no-codable-evidence`, with the term-search note.
+6. **Only if you would include:** score Q1–Q5 (0–2 each) with the rubric in
    the side bar and add a note in exactly this format:
 
    ```
    QS: Q1=2 + Q2=1 + Q3=2 + Q4=1 + Q5=1 = 7
    ```
 
-6. Total **≥ 6**: include, with label `ST1` and/or `ST2`.
-   Total **< 6**: exclude with reason `low-quality`.
+7. Total **≥ 6**: include, with every label that applies. Total **< 6**:
+   `quality-score-below-6`.
+
+**R2 only, optional:** you are encouraged to highlight or annotate the
+passage you based an inclusion on in your copy of the PDF, so the coders find
+it quickly. R1 does not annotate: R2 must see a clean copy.
 
 ## Codes
 
-| Inclusion (labels) | Exclusion (reasons) |
-|---|---|
-| `ST1 (multi-cloud)` or `ST1` | `not-multicloud`, `no-governance`, `technical-only`, `not-research`, `not-peer-reviewed` |
-| `ST2 (framework comparison)` or `ST2` | `out-of-period`, `low-quality`, `not-retrieved`, `duplicate-report`, `other` (with note) |
+**Labels (inclusion; at least one, several allowed):**
 
-Rayyan's default reasons are not used. Both label spellings are merged automatically by their code (`ST1`, `ST2`).
+| Label | Use when the paper … |
+|---|---|
+| `ST1-D2 security governance structure` | addresses decision rights, oversight or risk strategy across providers |
+| `ST1-D3 security policy and enforcement` | defines or enforces one security policy across providers (e.g. policy as code, guardrails) |
+| `ST1-D4 shared responsibility` | allocates or reconciles security obligations between provider(s) and customer, incl. responsibility for keys |
+| `ST1-D5 risk posture and monitoring` | assesses risk or monitors security status across providers (posture, aggregation, reporting) |
+| `ST1-D6 identity and federation` | establishes identity, trust or lifecycle across providers |
+| `ST2 own framework comparison` | compares security frameworks or standards itself, in a cloud context |
+| `REVIEW secondary study` | reviews other papers on an ST1 or ST2 topic |
+
+**Reasons (exclusion; exactly one), in the order of the steps:**
+
+| Reason | Means |
+|---|---|
+| `full-text-not-obtainable` | no full text via IU library or open access |
+| `preprint-no-peer-reviewed-version-found` | repository copy only, no peer-reviewed version |
+| `book-or-chapter-without-peer-review` | book or chapter (not a conference series) without documented peer review |
+| `thesis-not-peer-reviewed` | bachelor, master or doctoral thesis |
+| `news-tutorial-or-product-text` | not research: news, tutorial, product or vendor text |
+| `published-outside-2020-to-cutoff` | year on the full text before 2020 or after 30 Nov 2026 |
+| `single-provider-and-no-framework-comparison` | neither ST1 (two or more providers) nor ST2 (framework comparison) |
+| `security-protection-mechanism-only` | security, but only a protection mechanism, no governance function |
+| `governance-but-not-security` | governance, but not security governance (cost, FinOps, generic IT governance) |
+| `neither-security-nor-governance` | neither (e.g. scheduling, performance, migration) |
+| `no-codable-evidence` | on topic, but no passage that can be coded (note the term search) |
+| `same-study-as-another-record` | duplicate report; name the other record |
+| `quality-score-below-6` | eligible, but QS total below 6 |
+| `other-explain-in-note` | anything else, explained in the note |
+
+Rayyan's default reasons are not used, and no other codes may be created.
+The old reasons are no longer used; new rounds (batch 2 R2, batch 3) run in
+new Rayyan reviews that contain only these codes. If a PDF's title does
+not match the record, check the DOI on the publisher's page before deciding:
+it can be the wrong file or a wrong title page. If the PDF is a whole volume
+and the record a single paper, find the paper by its title and screen only
+that.
+
+**Mapping of the old codes** (automatic at consolidation): `not-retrieved` →
+`full-text-not-obtainable`; `not-peer-reviewed` → the matching source-type
+code; `not-research` → `news-tutorial-or-product-text`; `out-of-period` →
+`published-outside-2020-to-cutoff`; `duplicate-report` →
+`same-study-as-another-record`; `low-quality` → `quality-score-below-6`;
+`other` → `other-explain-in-note`. `not-multicloud`, `technical-only` and
+`no-governance` are not mapped one-to-one: where both reviewers excluded a
+record with one of them, it is re-checked (known issue #33). Old labels `ST1`
+and `ST2` count as ST1 and ST2 without a dimension.
+
+## Keyword flags
+
+| Flag | What to check |
+|---|---|
+| `flag-book-series-conference-paper-counts-as-peer-reviewed` | treat as a conference paper |
+| `flag-book-or-chapter-eligible-only-if-peer-review-documented` | look for the publisher's or volume's peer-review statement |
+| `flag-thesis-not-peer-reviewed-find-published-paper` | thesis; look for a published paper |
+| `flag-news-or-trade-item-check-if-research` | probably not research |
+| `flag-whole-proceedings-volume-exclude-with-note` | whole volume, not one paper |
+| `flag-zenodo-copy-screen-journal-version-if-any` | Zenodo copy; find the journal version |
+| `flag-no-doi-check-source-and-peer-review` | no DOI; check the source |
+| `flag-preprint-find-peer-reviewed-version` | preprint; find the peer-reviewed version |
+| `flag-year-differs-check-publication-period` | year differs at Crossref; check the PDF |
+| `flag-…-differs-at-crossref-check-…` | title, author, venue, type or DOI differs at Crossref; check that the PDF is the right paper and its source type |
+| `flag-doi-found-by-crossref-check-version` | the record had no DOI; Crossref found one: screen that version |
+| `flag-not-found-at-crossref-check-source` | not found at Crossref; often a repository or trade item |
+| `citation-search` | found in a review's reference list, not by the database search |
+| `audit-source-type` | excluded at T/A for its source type; re-assessed under step 2 |
 
 ## After screening (TL)
 
@@ -60,3 +195,4 @@ TL exports the review after both reviewers have finished, switches blind mode
 off, and merges the export with the title/abstract results by `record_id`
 (stored in each record's notes). R1–R2 disagreements, open *maybe* decisions
 and disagreements across the quality threshold are resolved by consensus.
+R2's PDF copies are built without annotations.

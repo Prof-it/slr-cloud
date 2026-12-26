@@ -1,6 +1,6 @@
 # Codebook v2 — Generic Coverage (G) vs. Multi-Cloud Operationalisation (M)
 
-**Status: FROZEN v2.3 (TL, 2026-12-17), for coding; v2.2 2026-12-16; v2.1 2026-12-16; v2.0 frozen 2026-12-15. SS's review comments are incorporated in
+**Status: v2.4 (TL, 2026-12-26; changes for academic studies only, see change log); FROZEN v2.3 (TL, 2026-12-17), for coding; v2.2 2026-12-16; v2.1 2026-12-16; v2.0 frozen 2026-12-15. SS's review comments are incorporated in
 v2.1; any later change is versioned and logged in
 the change log below, and cells already coded are re-checked against it.**
 
@@ -30,7 +30,15 @@ and section, or a term-search record for G1/M1), and `rationale` (one or two
 sentences referencing the decision rule applied, e.g. "M2 per R-M2a").
 
 Source-level attributes (once per source): `S` scope, `T` source type,
-`N` normativity, and for academic studies `E` evidence basis.
+`N` normativity, and for academic studies `E` evidence basis, `A` AI context
+and `X` aspect outside D2–D6 (§7).
+
+**Which sources get cells (v2.4):** the principal and robustness frameworks,
+and **primary academic studies** included as ST1 (full-text labels
+`ST1-D2` … `ST1-D6`). Studies included as `ST2 own framework comparison` or
+`REVIEW secondary study` get a mini record instead (§7b) and no G/M cells. The
+full-text label names the dimension of the first qualifying passage only; the
+coder codes all dimensions and all passages.
 
 ## 3. Dimensions
 
@@ -41,6 +49,23 @@ Source-level attributes (once per source): `S` scope, `T` source type,
 | D4 | Shared responsibility and accountability | Allocation of security obligations between provider(s) and customer, responsibility matrices (SSRM), accountability for keys and encryption, contractual or SLA allocation | Internal role assignment within the customer organisation → D2 |
 | D5 | Risk posture and security monitoring | Risk identification and assessment, continuous monitoring, CSPM, logging/telemetry, aggregation and normalisation of posture data, reporting obligations | Incident response procedures (record as aspect D5-other) |
 | D6 | Identity and federation | IdP–RP trust, federation protocols (SAML, OIDC, OAuth), identity lifecycle (provisioning, de-provisioning), token validation, cross-provider identity mapping | Generic authorisation policy rules → D3 |
+
+**Protection mechanisms are not coded (v2.4, academic studies).** A segment
+is coded only if its object is a security *governance function*. Content that
+improves a protection mechanism and is judged on performance is not coded in
+any dimension, also when the study is included for other passages:
+
+| Dim. | Not coded (protection mechanism) | Still coded |
+|---|---|---|
+| D2 | — | — |
+| D3 | design or tuning of individual firewall, IDS or access-control rules and algorithms | one security policy defined and enforced across providers |
+| D4 | encryption algorithms and schemes | allocation of responsibility for keys and encryption (`D4-keys`) |
+| D5 | detection or classification algorithms judged on detection rate or accuracy | posture visibility, aggregation, normalisation and reporting across providers |
+| D6 | cryptography of authentication schemes | trust establishment, lifecycle, token interoperability, identity mapping |
+
+For normative documents nothing changes: a numbered control that requires
+processes or measures (e.g. for authentication or cryptography) is a
+governance provision and is coded as before.
 
 **Tie-breaker:** if a segment fits two dimensions, code it in the dimension
 named by the segment's *governance object* (what is being governed). If it
@@ -122,6 +147,21 @@ are proposed as new aspects through the change log (abductive extension).
 | **T** type | normative standard · normative framework · normative guidance · empirical · design/artefact · review/SLR · survey · reference model |
 | **N** normativity | binding (certifiable) · voluntary framework · advisory guidance · n/a (academic) |
 | **E** evidence basis (academic, for M2/M3 cells) | E1 asserted or cited · E2 literature synthesis · E3 lab/simulation evaluation · E4 field or case evaluation |
+| **A** AI context (academic, v2.4) | none · `AI-object` (governance *of* AI/ML workloads across providers) · `AI-tool` (AI/ML used *as an instrument* of governance) · both. AI in the broad sense, incl. classic ML. |
+| **X** aspect outside D2–D6 (optional, v2.4) | free text: a security governance aspect the paper treats that fits none of D2–D6 (e.g. sovereignty or jurisdiction, exit and portability). Recurring entries (≥ 2 sources) are reported as a finding. |
+
+### 7b. Mini records for ST2 and REVIEW (v2.4)
+
+One row per study, no cells, no agreement statistics (single coder, checked by
+the adjudicator):
+
+| Field | ST2 own framework comparison | REVIEW secondary study |
+|---|---|---|
+| frameworks / scope | frameworks or standards compared | review type, period, number of studies |
+| dimensions | D2–D6 addressed | D2–D6 addressed |
+| result | coverage result per framework and dimension, with PDF page | gaps or findings reported, with PDF page |
+| cross-provider | yes / no | yes / no |
+| use | triangulation of the framework G ratings (FW-01–FW-03) | positioning in the discussion; recall check (cited primary studies vs. our corpus) |
 
 ## 8. Gap rule (replaces v1 derivation)
 
@@ -129,17 +169,23 @@ For dimension *d* and aspect *a*, a **coverage–operationalisation gap** is
 recorded if all three hold:
 
 1. **Frameworks cover it generically:** ≥2 of the principal frameworks have G ≥ G2 on *d* **and** M ≤ M2 on *d* with aspect *a* absent from any M3 cell.
-2. **The literature reports it:** ≥2 independent academic studies have M ≥ M2 on *d* with aspect *a*.
+2. **The literature reports it:** ≥2 independent **primary** academic studies have M ≥ M2 on *d* with aspect *a*. Reviews are not counted (v2.4), so that evidence is not counted twice.
 3. **Unless resolved in the literature:** no academic study has M3 with aspect *a* and E ≥ E3. If one does, the gap is recorded as "*addressed in literature, not in frameworks*".
 
 Every gap instance lists the cell IDs satisfying (1)–(3). Instances
 supported only by (1), without literature evidence, are labelled
 *inference* and reported separately.
 
+**SRQ4 (v2.4):** for every gap, the M3 cells of primary studies with the same
+dimension and aspect are listed with their evidence basis E; this list answers
+SRQ4 without further extraction. ST2 mini records are compared with the
+framework G ratings (agreement or disagreement per framework and dimension) and
+reported as triangulation.
+
 ## 9. Coding procedure and reliability
 
 1. **Calibration:** both coders and the adjudicator code 2 sources (1 framework, 1 study) jointly. These cells are excluded from agreement statistics. Rules are clarified and the codebook is frozen. *Revision 2026-12-15:* calibration is one joint session on 15 Dec 2026 on selected cells of a framework outside the three principal ones (BSI C5:2020, `v2/coding/calibration.csv`), so that all principal-framework cells stay in the agreement statistics. If C2 cannot attend, C2 codes the same cells alone, compares them with the session's consensus coding and resolves differences with the adjudicator in writing; this is logged. Calibration on a study follows once the included set is final.
-2. **Independent coding (split design, fixed before coding):** all cells of the three principal frameworks are coded by both coders, because the gap rule (§8) depends on them. Of the remaining study cells, a random 30 % (seed recorded; 25 % if more than 25 sources are included) is coded by both; the rest is divided evenly and coded by one coder each. Coders work blind to each other and without consulting v1 ratings, using the coding form (`coding_form_v2.xlsx`). C2 (SS) produced the v1 coding; the safeguards and the pre-specified anchoring check are in `v2/README.md` §1 and are reported as a limitation.
+2. **Independent coding (split design, fixed before coding):** all cells of the three principal frameworks are coded by both coders, because the gap rule (§8) depends on them. Of the remaining study cells (primary studies only), a random 30 % (seed recorded; 25 % if more than 25 sources are included) is coded by both; the rest is divided evenly and coded by one coder each. Coders work blind to each other and without consulting v1 ratings, using the coding form (`coding_form_v2.xlsx`). C2 (SS) produced the v1 coding; the safeguards and the pre-specified anchoring check are in `v2/README.md` §1 and are reported as a limitation.
 3. **Agreement:** computed per scale on the double-coded cells only (frameworks and the random sample; reported separately and pooled). Report Krippendorff's α (ordinal) for G and M separately, percent agreement, and Gwet's AC1. Report κ only alongside AC1, given skewed categories. Aspects use per-code agreement (Jaccard).
 4. **Threshold:** α ≥ 0.667 to proceed. Below that, revise rules once, re-code a fresh sample, and report both rounds.
 5. **Adjudication:** the adjudicator (TL, non-coder) resolves disagreements; each resolution is logged with the rule applied.
@@ -158,3 +204,4 @@ supported only by (1), without literature evidence, are labelled
 | v2.1 | 2026-12-16 | Coders: C3 = WA (volunteer) is second framework coder with C2; C1 (SHK-A) optional third coder. Principal frameworks coded without joint calibration (written guidance v2.1 instead); reported as deviation | TL |
 | **v2.2** | 2026-12-16 | Version check of all frameworks against the search cut-off: FW-03 updated to CCM v4.1 (released 27 Jan 2026, supersedes v4.0.13); FW-01 edition incl. Amd 1:2024; FW-02 NIST CSWP 29 unchanged. §9.6 robustness check on BSI C5:2026 (RF-01), outside the gap rule; §9.7 version rule | TL |
 | **v2.3** | 2026-12-17 | §9.6: ISO/IEC 27017:2026 (cloud-specific ISO code of practice) added as robustness framework RF-02; FW-01 licensed copy obtained via IU Nautos; FW-03 file version 4.1.1 | TL |
+| **v2.4** | 2026-12-26 | Protocol amendment A1. §2: cells only for frameworks and primary ST1 studies; ST2 and REVIEW as mini records (§7b). §3: protection mechanisms not coded (academic studies only). §7: attributes A (AI-object / AI-tool) and X (aspect outside D2–D6). §8: gap rule counts primary studies only; SRQ4 from M3/E cells; ST2 triangulation. §9.2: random sample from primary studies. **No effect on framework cells:** checked against the coding forms received so far (C2 frameworks and robustness, 2026-12-26); forms received later are checked on arrival; no coded framework cell is a protection mechanism in the sense of §3. | TL |

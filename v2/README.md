@@ -333,6 +333,17 @@ two main-review decisions count; the part B decision is recorded but not used.
 8. **Three decisions (52 records: SS, SHK, TL):** majority of three, *maybe*
    counting as include. All pairs enter the agreement statistics.
 
+**Outcome and analysis (TL, 2026-12-26).** TL adjudicated 307 conflicts
+(207 part B, 28 SS–SHK, 72 open SS–TL; export `2026-12-26_01-14-19`). For the
+72 open SS–TL records TL's decision counts as his vote, not as an
+adjudication (rule 2): 41 agreed exclusions, 25 agreed inclusions, 6 still in
+disagreement and therefore full text. In total 113 records go to full text
+(`ft-batch-3`, keyword `ta-adjudicated`); the resolution of every record is in
+`ta_adjudication_TL_resolution.csv` (local). The analysis of the conflicts
+showed screener patterns and gaps in the written guidance (known issues
+#22–#34). **The title/abstract rules above stay as they were**; the
+consequences apply from full text on (protocol amendment A1, §9).
+
 **Input:** `v2/runs/2026-11-30_EBSCO_FINAL/05_screening.ris` (1705 records,
 search date 30 Nov 2026). Each record carries the keyword `split-1` (853
 records) or `split-2` (852 records), assigned at random
@@ -510,15 +521,38 @@ the correct PDF is found). Eleven PDFs are whole proceedings volumes; the
 chapter is located by its title. R1–R2 disagreements are resolved by consensus
 of R1 and the respective R2, with TL deciding where they cannot agree.
 
-- **Exclusion reasons (full text):** `not-multicloud`, `no-governance`,
-  `technical-only`, `not-research`, `not-peer-reviewed`, `not-retrieved`,
-  `duplicate-report` (same study as another included record), `out-of-period`
-  (publication year on the full text before 2020, e.g. BASE harvest-year errors,
-  known issue #18; added 2026-12-20), `low-quality`
-  (quality total below 6/10, see below), `other` (with a note). Rayyan's default reasons are not used.
-- **Labels for inclusions:** `ST1 (multi-cloud)` and/or `ST2 (framework comparison)`;
-  the bare codes `ST1`/`ST2` are accepted too and merged by code. The full
-  criterion text is never used as a label.
+- **Codes for every full-text decision from 2026-12-26 on (amendment A1):** self-explanatory
+  reasons and dimension labels; the full list, the decision order, the 2×2
+  test (security × governance) and the keyword flags are in
+  `v2/screening/FULLTEXT_SCREENING.md`. Inclusion requires at least one label
+  (`ST1-D2` … `ST1-D6`, `ST2 own framework comparison`, `REVIEW secondary
+  study`); ST1 **or** ST2 suffices. Rayyan's default reasons are not used.
+- **Decisions with the old codes** (batches 1–2: `not-multicloud`,
+  `no-governance`, `technical-only`, `not-research`, `not-peer-reviewed`,
+  `not-retrieved`, `duplicate-report`, `out-of-period`, `low-quality`, `other`;
+  labels `ST1`/`ST2`) stay as they are and are mapped at consolidation (table in
+  the guide). The old reasons are no longer used. Only records that R1 and R2 both
+  excluded with `not-multicloud`, `no-governance` or `technical-only` are
+  re-checked against the new rules, by TL as adjudicator during consolidation
+  (known issue #33); single exclusions surface as R1–R2 conflicts.
+- **Rayyan reviews from 2026-12-26 (TL):** Rayyan cannot rename reasons, so
+  each new round runs in a new review set up with the new codes only:
+  batch 2 R2 (DN and LG, one review each, records split at random), and
+  `ft-batch-3` (R1 SS, R2 TL). Batch 1 R2 continues in the existing reviews
+  of DN and LG with the new codes added; their earlier decisions stay and
+  are mapped.
+- **`ft-batch-3` (153 records, 2026-12-26):** 113 from the T/A adjudication;
+  27 from the citation search in the reference lists of 55 in-scope reviews
+  (`citation-search`, protocol §9.3); 13 agreed T/A exclusions with a
+  source-type reason and a book, chapter or conference type (`audit-source-type`,
+  protocol §9.4). Built by `v2/pipeline/build_ft_batch3.py` with the Crossref
+  hints and the source-type flags in each record.
+- **Whole proceedings volumes** (one record or PDF for a whole volume):
+  `other-explain-in-note` ("whole volume, not a single study"); relevant single
+  papers inside are found by snowballing. The eleven batch-1 PDFs of whole
+  volumes were screened by locating the chapter; this is kept and reported.
+- **Annotations:** R2 may highlight the passage an inclusion rests on in their
+  own PDF copy; R1 does not annotate. R2 copies are built without annotations.
 - **Quality (decided 2026-12-17):** eligibility is decided first. Only for a
   record that meets the eligibility criteria, the reviewer scores Q1–Q5 (0–2
   each, rubric in the paper's Table 4) as a Rayyan **note** in the fixed
@@ -572,6 +606,8 @@ Run only after the codebook is frozen and both human forms are with TL.
 | `snowball` | DOIs of included studies | `snowball_<direction>.csv` | Backward/forward citations via OpenAlex (TL) |
 | `openalex-search` | query string | `openalex_search.csv` | Recall cross-check (TL) |
 | `coding-form` | list of included studies | `form_<coder>.xlsx` | Blank coding form per coder (TL) |
+| `build_ft_batch3.py` (separate script) | adjudication export, consolidation files, snowball output | `ft_batch3_rayyan.ris`, `ta_adjudication_TL_resolution.csv` | Full-text batch 3 with hints and source-type flags (TL) |
+| `snowball_reviews.py` (separate script) | in-scope reviews, `01_records_ingested.csv` | `snowball/` (candidates, reference log, sample of 50, summary) | Completeness check and citation search via review reference lists, OpenAlex (TL, on his machine) |
 | `term_counts.py` (separate script) | folder of included full-text PDFs | `term_counts.csv`, `term_counts_by_cell.csv` | Hits and PDF pages for the codebook §6 term lists, per study and dimension; given to both coders for G1/M1 (TL) |
 
 Every command appends one line to `run_log.jsonl` in the run folder. Do not

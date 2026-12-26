@@ -160,3 +160,106 @@ NIST SP 800-53).
 Record every executed string in `search_iterations.csv`, one row per run:
 `run_id, date, interface, variant, exact_string, filters, hits, after_dedup,
 after_rules, gold_found, gold_total, recall, notes`.
+
+## 9. Amendment A1 (TL, 2026-12-26): research questions, full-text criteria, citation search
+
+**Timing.** Written after title/abstract screening and adjudication were
+complete and unblinded (analysis: `docs/known_issues.md` #22–#34), **before**
+full-text batch 3 is screened, before any study is coded, and before any
+result on the gaps exists. Title/abstract rules stay frozen; A1 applies from
+full text on. Full-text decisions taken earlier are re-checked where the
+boundary moved (known issue #33).
+
+### 9.1 Research questions
+
+The criteria below are derived from these questions (communicated to the team
+in the onboarding slides; v1 wording in the ETECOM 2026 paper).
+
+- **RQ:** To what extent do established cloud security governance frameworks
+  provide multi-cloud operationalisation of their generic governance
+  provisions, and what systematic gaps emerge across heterogeneous providers?
+- **SRQ1:** Which cross-provider security governance problems are reported
+  in the recent multi-cloud literature?
+- **SRQ2:** Which governance capabilities do the frameworks cover, and which of
+  them are operationalised for multi-cloud?
+- **SRQ3:** Which recurring gaps emerge between generic coverage and
+  cross-provider operationalisation?
+- **SRQ4 (new, descriptive):** Which approaches proposed in the literature
+  address the identified gaps, and with what evidence? Answered from the
+  coded M3 cells and their evidence basis E (codebook §8, outcome 3); no new
+  extraction fields. Which approaches *should* enter a next-generation
+  framework is discussed in the recommendations, on the basis of SRQ4.
+
+Role of the literature: ST1 supplies the requirement side (SRQ1, SRQ4); ST2
+supplies prior framework comparisons for triangulation of the framework
+coding (SRQ2); reviews position the study and serve as a completeness check.
+
+### 9.2 Full-text eligibility (P1–P8)
+
+- **P1 Function test:** a paper is in scope if it addresses a *security
+  governance function* (decide and oversee, define or enforce rules, allocate
+  responsibility, check risk posture or security status, establish identity
+  and trust), conceptually or implemented. A protection mechanism judged on
+  performance is not a governance function. The test is the same for D2–D6.
+- **P2 Streams:** included if **ST1 or ST2** applies; one suffices. ST1:
+  at least two independent providers in substance (codebook S ≥ S2; hybrid
+  alone is S1). ST2: the paper compares security frameworks or standards itself
+  in a cloud context; multi-cloud not required. ST2 still requires a cloud
+  context (GS-04 decision, §4.1).
+- **P3 Security governance:** "governance" alone is too vague. Cost, FinOps,
+  scheduling and generic IT governance are out of scope however much
+  governance they contain (code `governance-but-not-security`).
+- **P4 Source type:** "if in doubt, include" applies to content, never to
+  evident news, product texts or unreviewed books.
+- **P5 Codable evidence:** ST1 requires at least one passage that would be
+  coded with M ≥ M2 on one of D2–D6 (codebook §4.2, §6); ST2 requires a
+  comparison of at least two frameworks with a named criterion and a result
+  per framework. Otherwise `no-codable-evidence`, after a term search.
+- **P6 Labels:** inclusion requires at least one label `ST1-D2` … `ST1-D6`,
+  `ST2 own framework comparison` or `REVIEW secondary study`. There is no
+  `ST1-D1`: multi-cloud is the entry condition of ST1, measured by S and M.
+- **P7 Reviews:** secondary studies on an ST1 or ST2 topic are included as
+  `REVIEW`, reported separately in PRISMA, coded as a mini record (codebook
+  §7b) and not counted by the gap rule.
+- **P8 Books, chapters, theses, volumes:** conference papers in book series
+  count as conference papers; other books and chapters only with documented
+  peer review; theses are excluded; a whole proceedings volume is excluded as
+  "not a single study".
+
+Codes, labels and flags: `v2/screening/FULLTEXT_SCREENING.md`.
+
+### 9.3 Citation search via review reference lists (completeness check)
+
+`v2/pipeline/snowball_reviews.py`, run by TL on 2026-12-26: reference lists of
+the reviews (by title) that at least one T/A screener judged in scope, fetched
+from OpenAlex; pipeline rules applied (period, English, type, retraction);
+deduplicated against all ingested records; the executed strings ST1-V1c and
+ST2-c applied to title and abstract (title part only when OpenAlex has no
+abstract; EBSCO subject terms are not available). References that match and
+are not in the corpus go to full text (`citation-search`; PRISMA:
+identification via other methods). A random sample of 50 non-matching
+references (seed 20261226) is checked by TL for relevance to estimate
+string-level misses. *Decision TL, 2026-12-26, after the sample:* the
+non-matching references that contain a Facet A term (62) are screened
+completely at title/abstract by two screeners (SS, TL), inclusions go to full
+text; the other non-matching references are reported with the sample result.
+TL had already judged three of the 62 in the sample; this is reported. The formal backward/forward snowballing of the included
+set (§5) follows after full text.
+
+### 9.4 Source-type audit
+
+Agreed title/abstract exclusions whose reasons include a source-type reason
+and whose record type is book, chapter or conference (13 records) are
+re-assessed at full text under P8 (`audit-source-type`), because Crossref and
+EBSCO type many peer-reviewed conference papers as book chapters.
+
+### 9.5 Secondary descriptive analysis (pre-declared)
+
+From the metadata of all records handled in the review (ingested,
+deduplicated, screened, included) and without additional human effort:
+publications per year, normalised by the total output per year where
+available; topic and AI-related term trends by keyword (deterministic term
+lists, no LLM classification); venue and publisher concentration; share of grey
+literature and of questionable venues; inclusion rate per year. Interpreted
+only within the retrieved corpus (the search facets shape it); 2026 is a
+partial year (cut-off 30 Nov 2026).

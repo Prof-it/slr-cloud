@@ -76,7 +76,7 @@ FLAG_NAME = {
     'flag-no-match': 'flag-not-found-at-crossref-check-source',
     'flag-title': 'flag-title-differs-at-crossref-check-record',
     'flag-type': 'flag-type-differs-at-crossref-check-source-type',
-    'flag-year': 'flag-year-differs-check-publication-period',
+    'flag-year': 'flag-year-differs-at-crossref-checked-by-tl',
     'flag-first-author': 'flag-first-author-differs-at-crossref-check-record',
     'flag-venue': 'flag-venue-differs-at-crossref-check-source',
     'flag-preprint': 'flag-preprint-find-peer-reviewed-version',

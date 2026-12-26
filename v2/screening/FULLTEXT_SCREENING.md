@@ -29,7 +29,7 @@ the screenshot are the old ones.*
 ## What you decide
 
 A paper is included if **ST1 or ST2** applies (one is enough) and it passes
-the source, period and quality checks. `REVIEW` replaces ST1/ST2 for papers
+the source and quality checks (the publication period is checked automatically). `REVIEW` replaces ST1/ST2 for papers
 that review other papers.
 
 - **ST1 – cross-provider security governance:** at least two independent
@@ -95,9 +95,11 @@ note, e.g. `term search: 3 hits, none codable`).
    - News, tutorial, product text, white paper: `news-tutorial-or-product-text`.
    - Whole proceedings volume instead of one paper:
      `other-explain-in-note` with the note "whole volume, not a single study".
-3. **Check the publication year on the PDF.** Repository metadata can show the
-   harvest year instead (known issue #18). Outside 1 Jan 2020 – 30 Nov 2026:
-   `published-outside-2020-to-cutoff`, with the year in the note.
+3. **Publication year: nothing to do.** The period (1 Jan 2020 – 30 Nov
+   2026) is checked automatically against the Crossref metadata at
+   consolidation, because many PDFs show no publication year; TL sets
+   `published-outside-2020-to-cutoff` where needed. Screen the record on its
+   content as usual.
 4. **ST1, ST2 or REVIEW?** Neither ST1 nor ST2 applies:
    `single-provider-and-no-framework-comparison` (if the paper is about one
    provider) or the matching 2×2 code (if the topic is not security
@@ -142,7 +144,7 @@ it quickly. R1 does not annotate: R2 must see a clean copy.
 | `book-or-chapter-without-peer-review` | book or chapter (not a conference series) without documented peer review |
 | `thesis-not-peer-reviewed` | bachelor, master or doctoral thesis |
 | `news-tutorial-or-product-text` | not research: news, tutorial, product or vendor text |
-| `published-outside-2020-to-cutoff` | year on the full text before 2020 or after 30 Nov 2026 |
+| `published-outside-2020-to-cutoff` | set by TL at consolidation (automatic year check), not by screeners |
 | `single-provider-and-no-framework-comparison` | neither ST1 (two or more providers) nor ST2 (framework comparison) |
 | `security-protection-mechanism-only` | security, but only a protection mechanism, no governance function |
 | `governance-but-not-security` | governance, but not security governance (cost, FinOps, generic IT governance) |
@@ -182,7 +184,7 @@ and `ST2` count as ST1 and ST2 without a dimension.
 | `flag-zenodo-copy-screen-journal-version-if-any` | Zenodo copy; find the journal version |
 | `flag-no-doi-check-source-and-peer-review` | no DOI; check the source |
 | `flag-preprint-find-peer-reviewed-version` | preprint; find the peer-reviewed version |
-| `flag-year-differs-check-publication-period` | year differs at Crossref; check the PDF |
+| `flag-year-differs-at-crossref-checked-by-tl` | year differs at Crossref; TL checks it, no action for you |
 | `flag-…-differs-at-crossref-check-…` | title, author, venue, type or DOI differs at Crossref; check that the PDF is the right paper and its source type |
 | `flag-doi-found-by-crossref-check-version` | the record had no DOI; Crossref found one: screen that version |
 | `flag-not-found-at-crossref-check-source` | not found at Crossref; often a repository or trade item |

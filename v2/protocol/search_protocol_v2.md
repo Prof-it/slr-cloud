@@ -243,7 +243,13 @@ string-level misses. *Decision TL, 2026-12-26, after the sample:* the
 non-matching references that contain a Facet A term (62) are screened
 completely at title/abstract by two screeners (SS, TL), inclusions go to full
 text; the other non-matching references are reported with the sample result.
-TL had already judged three of the 62 in the sample; this is reported. The formal backward/forward snowballing of the included
+TL had already judged three of the 62 in the sample; this is reported.
+Screening codes for this set: the reasons of the full-text guide that can be
+decided on title and abstract, and the labels; plus the label
+`Need-full-text-to-judge` (TL, 2026-12-26), used only together with
+*include* when the abstract is missing or too vague and the title does not
+settle the decision either. It records why a record went to full text and is
+reported with the agreement figures. The formal backward/forward snowballing of the included
 set (§5) follows after full text.
 
 ### 9.4 Source-type audit

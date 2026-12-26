@@ -547,6 +547,10 @@ of R1 and the respective R2, with TL deciding where they cannot agree.
   source-type reason and a book, chapter or conference type (`audit-source-type`,
   protocol §9.4). Built by `v2/pipeline/build_ft_batch3.py` with the Crossref
   hints and the source-type flags in each record.
+- **Citation-search set at title/abstract (62 records, SS and TL, blind):**
+  reasons and labels as in the full-text guide, without the full-text-only
+  codes; label `Need-full-text-to-judge` only together with *include*, when
+  abstract and title do not settle the decision (protocol §9.3).
 - **Whole proceedings volumes** (one record or PDF for a whole volume):
   `other-explain-in-note` ("whole volume, not a single study"); relevant single
   papers inside are found by snowballing. The eleven batch-1 PDFs of whole

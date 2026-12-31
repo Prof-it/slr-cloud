@@ -270,3 +270,14 @@ lists, no LLM classification); venue and publisher concentration; share of grey
 literature and of questionable venues; inclusion rate per year. Interpreted
 only within the retrieved corpus (the search facets shape it); 2026 is a
 partial year (cut-off 30 Nov 2026).
+
+### 9.6 Automated search aid for second reviewers (TL, 2026-12-30)
+
+Second reviewers may use an automated keyword summary per record and
+colour-highlighted PDF copies (`v2/pipeline/ft_evidence.py`): deterministic term
+matching (term lists of codebook §6, provider names, framework names,
+protection and review cues), page numbers and short snippets. No language model
+is used and no eligibility suggestion is shown; earlier screeners' decisions
+are removed from the second reviewer's import. The aid is reported as a
+screening tool in the methods section.
+

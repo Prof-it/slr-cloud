@@ -123,6 +123,15 @@ note, e.g. `term search: 3 hits, none codable`).
 7. Total **≥ 6**: include, with every label that applies. Total **< 6**:
    `quality-score-below-6`.
 
+**Evidence aid for R2 (from 2026-12-30):** R2 records can carry an automated
+keyword summary above the abstract (`[R2 EVIDENCE: …]`: providers named,
+multi-cloud terms, governance terms per dimension, passages where both occur
+together with the PDF page, framework names, protection and review cues) and
+`ev-…` keywords to filter similar records; highlighted PDF copies show the same
+terms in colour. These are search aids, not suggestions: a hit is not evidence
+of eligibility, and a missing hit is not evidence against it. Read the passage
+and decide.
+
 **R2 only, optional:** you are encouraged to highlight or annotate the
 passage you based an inclusion on in your copy of the PDF, so the coders find
 it quickly. R1 does not annotate: R2 must see a clean copy.

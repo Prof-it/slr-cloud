@@ -537,10 +537,26 @@ of R1 and the respective R2, with TL deciding where they cannot agree.
   (known issue #33); single exclusions surface as R1–R2 conflicts.
 - **Rayyan reviews from 2026-12-26 (TL):** Rayyan cannot rename reasons, so
   each new round runs in a new review set up with the new codes only:
-  batch 2 R2 (DN and LG, one review each, records split at random), and
-  `ft-batch-3` (R1 SS, R2 TL). Batch 1 R2 continues in the existing reviews
-  of DN and LG with the new codes added; their earlier decisions stay and
-  are mapped.
+  batch 1 R2 continues in the existing reviews of DN and LG with the new
+  codes added (their earlier decisions stay and are mapped). *Revision TL,
+  2026-12-30:* R2 for `ft-batch-2` and `ft-batch-3` (353 records) is TL, in one
+  R2 review of his own (filter by the batch keyword), imported without any R1
+  decision.
+- **R2 evidence aid (2026-12-30):** `v2/pipeline/ft_evidence.py` adds to each R2
+  record an automated keyword summary (providers named, multi-cloud and hybrid
+  terms, security governance terms per dimension, passages where both co-occur
+  with PDF page, framework names, review and protection cues, source type,
+  year) and neutral filter keywords (`ev-…`), and writes copies of the PDFs
+  with colour highlights (yellow providers/multi-cloud, green governance,
+  blue frameworks, orange protection cues). It makes no eligibility
+  suggestion and uses no language model; the decision stays with the
+  reviewer. Earlier screeners' T/A decisions are removed from the R2 import. For `ft-batch-1` the same aid was
+  added on 2026-12-30 for DN and LG (`--split ft_R2_split_2026-12-21.csv`): one
+  import per reviewer with `R2-<id>` and `portion-<n>` keywords, and
+  highlighted copies in a `highlighted/` subfolder of their R2 folders. Their
+  decisions already made stay in their existing reviews; the remaining portions
+  can be screened in a new review from the evidence import. Both are merged by
+  `record_id` at consolidation.
 - **`ft-batch-3` (153 records, 2026-12-26):** 113 from the T/A adjudication;
   27 from the citation search in the reference lists of 55 in-scope reviews
   (`citation-search`, protocol §9.3); 13 agreed T/A exclusions with a
@@ -611,6 +627,7 @@ Run only after the codebook is frozen and both human forms are with TL.
 | `openalex-search` | query string | `openalex_search.csv` | Recall cross-check (TL) |
 | `coding-form` | list of included studies | `form_<coder>.xlsx` | Blank coding form per coder (TL) |
 | `build_ft_batch3.py` (separate script) | adjudication export, consolidation files, snowball output | `ft_batch3_rayyan.ris`, `ta_adjudication_TL_resolution.csv` | Full-text batch 3 with hints and source-type flags (TL) |
+| `ft_evidence.py` (separate script) | R1 review exports, full-text PDFs, metadata checks | `r2_evidence.csv`, `r2_import_rayyan.ris`, `pdf/` (highlighted copies) | R2 evidence aid: keyword evidence and highlights, no eligibility suggestion (TL) |
 | `snowball_reviews.py` (separate script) | in-scope reviews, `01_records_ingested.csv` | `snowball/` (candidates, reference log, sample of 50, summary) | Completeness check and citation search via review reference lists, OpenAlex (TL, on his machine) |
 | `term_counts.py` (separate script) | folder of included full-text PDFs | `term_counts.csv`, `term_counts_by_cell.csv` | Hits and PDF pages for the codebook §6 term lists, per study and dimension; given to both coders for G1/M1 (TL) |
 
